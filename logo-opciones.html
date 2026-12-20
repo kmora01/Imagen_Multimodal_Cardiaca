@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opciones de logo · Echo Study</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+    .opt { background:#fff; border-radius:28px; padding:28px; box-shadow:0 20px 40px -30px rgba(55,0,60,.5); border:1.5px solid var(--es-mist); }
+    .opt.dark { background: var(--es-grad-deep); color:#fff; border:0; }
+    .opt .big { width:100%; max-width:300px; margin:0 auto 18px; }
+    .wm { display:flex; align-items:center; gap:12px; justify-content:center; font-size:1.6rem; margin:8px 0 18px; }
+    .wm img { width:54px; height:54px; }
+    .wm b { font-weight:600 } .wm span { font-weight:300; color:var(--es-violet-2) }
+    .dark .wm span { color: var(--es-cyan) }
+    .opt h3 { margin:0 0 6px; } .opt p { margin:0; color:var(--es-text-muted); }
+    .dark p { color: rgba(255,255,255,.75); }
+  </style>
+</head>
+<body>
+  <section class="on-light"><div class="container">
+    <div class="eyebrow">Propuestas</div>
+    <h1 class="h2">Logo anatómico de Echo Study</h1>
+    <p class="lead" style="margin-bottom:30px">Corazón anatómico con transductor. Todas laten, el cable se dibuja y el transductor emite ondas.</p>
+    <div class="opts">
+      <div class="opt"><img class="big" src="assets/img/logo-opciones/a-linea.svg" alt="">
+        <div class="wm"><img src="assets/img/logo-opciones/a-linea.svg" alt=""><span><b>Echo</b> <span>Study</span></span></div>
+        <h3>A · Línea</h3><p>Trazo fino en degradado cian → violeta → magenta. Ligero y elegante sobre blanco.</p></div>
+      <div class="opt"><img class="big" src="assets/img/logo-opciones/b-duotono.svg" alt="">
+        <div class="wm"><img src="assets/img/logo-opciones/b-duotono.svg" alt=""><span><b>Echo</b> <span>Study</span></span></div>
+        <h3>B · Duotono</h3><p>Relleno morado-violeta con vasos en magenta y azul, coronarias verdes luminosas con flujo animado.</p></div>
+      <div class="opt dark"><img class="big" src="assets/img/logo-opciones/c-emblema.svg" alt="">
+        <div class="wm"><img src="assets/img/logo-opciones/c-emblema.svg" alt=""><span><b>Echo</b> <span>Study</span></span></div>
+        <h3>C · Emblema</h3><p>Sello circular morado con aro degradado y el corazón en línea blanca. Funciona como ícono de app.</p></div>
+    </div>
+  </div></section>
+</body>
+</html>
