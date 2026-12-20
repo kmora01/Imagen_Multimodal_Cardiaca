@@ -1,0 +1,50 @@
+/* Echo Study · motor de presentaciones (lienzo 1920×1080 escalado) */
+@import url("styles.css");
+html, body { height: 100%; overflow: hidden; background: #120215; }
+.deck { position: fixed; inset: 0; overflow: hidden; }
+.stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; transform-origin: center; }
+.slide {
+  position: absolute; inset: 0; padding: 110px 130px; display: none; flex-direction: column; justify-content: center;
+  background: var(--es-grad-deep); color: #fff; overflow: hidden; isolation: isolate;
+}
+.slide.active { display: flex; animation: es-in .45s ease both; }
+@keyframes es-in { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+.slide::before {
+  content: ""; position: absolute; inset: -20%; z-index: -1;
+  background: repeating-linear-gradient(125deg, rgba(255,255,255,.06) 0 180px, transparent 180px 380px);
+}
+/* Variantes de fondo */
+.slide.bg-energy { background: var(--es-grad-energy); color: var(--es-purple); }
+.slide.bg-wave   { background: var(--es-grad-wave);   color: var(--es-purple); }
+.slide.bg-violet { background: var(--es-grad-violet); }
+.slide.bg-light  { background: var(--es-cloud); color: var(--es-purple); }
+.slide.bg-light::before { background: repeating-linear-gradient(125deg, rgba(55,0,60,.035) 0 180px, transparent 180px 380px); }
+
+.slide h1 { font-size: 150px; font-weight: 800; line-height: .95; letter-spacing: -.02em; margin: 0; }
+.slide h2 { font-size: 84px; font-weight: 700; line-height: 1; letter-spacing: -.015em; margin: 0 0 40px; }
+.slide h3 { font-size: 44px; font-weight: 700; margin: 0 0 16px; }
+.slide p, .slide li { font-size: 38px; font-weight: 300; line-height: 1.35; }
+.slide ul { margin: 0; padding-left: 1.1em; }
+.slide li { margin: 12px 0; }
+.slide .light { font-weight: 300; }
+.slide .kicker { font-size: 30px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--es-green); margin-bottom: 24px; }
+.slide.bg-energy .kicker, .slide.bg-wave .kicker, .slide.bg-light .kicker { color: var(--es-violet-2); }
+.slide .tag { display: inline-block; font-size: 34px; font-weight: 600; padding: 12px 40px; border-radius: 999px; margin-top: 40px; align-self: flex-start; }
+.slide .tag.light { background: #fff; color: var(--es-purple); }
+.slide .tag.dark  { background: var(--es-purple); color: var(--es-cyan); }
+.slide .tag.outline { box-shadow: inset 0 0 0 3px var(--es-violet); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.card { background: rgba(255,255,255,.07); border: 2px solid rgba(150,60,255,.55); border-radius: 36px; padding: 44px; }
+.bg-light .card { background: #fff; border-color: var(--es-mist); }
+.figure { border-radius: 36px; overflow: hidden; border: 3px solid var(--es-violet); background: #000; }
+.slide-num { position: absolute; right: 70px; bottom: 50px; font-size: 24px; font-weight: 600; opacity: .55; }
+.slide-brand { position: absolute; left: 70px; bottom: 46px; display: flex; align-items: center; gap: 14px; font-size: 26px; opacity: .8; }
+.slide-brand img { width: 38px; height: 38px; }
+
+/* Controles */
+.deck-ui { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; }
+.progress { height: 5px; background: rgba(255,255,255,.12); }
+.progress > i { display: block; height: 100%; width: 0; background: var(--es-grad-energy); transition: width .3s; }
+.deck-btns { position: fixed; right: 18px; top: 18px; display: flex; gap: 8px; z-index: 11; opacity: .3; transition: opacity .2s; }
+.deck-btns:hover { opacity: 1; }
+.deck-btns button { font: 600 15px var(--es-font); background: rgba(31,4,35,.85); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 14px; cursor: pointer; }

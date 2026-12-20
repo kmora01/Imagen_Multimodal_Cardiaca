@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantilla de presentación · Echo Study</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/deck.css">
+</head>
+<body>
+  <!-- Copia esta carpeta como presentaciones/<id-del-tema>/ y reemplaza el contenido de las diapositivas. -->
+  <div class="deck">
+    <div class="stage">
+
+      <section class="slide">
+        <div class="kicker">Echo Study · Tema 00</div>
+        <h1><span class="light">Título del</span><br>tema</h1>
+        <span class="tag light">Módulo · Fundamentos</span>
+        <div class="slide-brand"><img src="../../assets/img/logo.svg" alt=""> Echo Study</div>
+      </section>
+
+      <section class="slide bg-energy">
+        <div class="kicker">Objetivos</div>
+        <h2>Al terminar este tema podrás…</h2>
+        <ul>
+          <li>Objetivo de aprendizaje 1</li>
+          <li>Objetivo de aprendizaje 2</li>
+          <li>Objetivo de aprendizaje 3</li>
+        </ul>
+      </section>
+
+      <section class="slide bg-light">
+        <div class="kicker">Concepto clave</div>
+        <div class="cols">
+          <div>
+            <h2>Idea principal</h2>
+            <p>Explicación breve del concepto, apoyada por la imagen o el esquema de la derecha.</p>
+          </div>
+          <div class="card"><h3>Dato para recordar</h3><p>Fórmula, valor de referencia o regla práctica.</p></div>
+        </div>
+      </section>
+
+      <section class="slide bg-wave">
+        <div class="kicker">Repaso</div>
+        <h2>Puntos para recordar</h2>
+        <ul><li>Punto clave 1</li><li>Punto clave 2</li></ul>
+        <span class="tag dark">Siguiente tema →</span>
+      </section>
+
+    </div>
+  </div>
+  <div class="deck-ui"><div class="progress"><i></i></div></div>
+  <div class="deck-btns">
+    <button data-prev aria-label="Anterior">←</button>
+    <button data-next aria-label="Siguiente">→</button>
+    <button data-full aria-label="Pantalla completa">⛶</button>
+  </div>
+  <script src="../../assets/js/deck.js"></script>
+</body>
+</html>
