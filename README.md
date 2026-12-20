@@ -39,3 +39,12 @@ Navegación en las presentaciones: ← → o clic para avanzar, `F` pantalla com
 | `--es-cloud` | `#F4F2F6` | Fondo claro |
 
 Tipografía: **Outfit** (Google Fonts), pesos 300 a 800.
+
+## Antes de cada commit
+
+`bash scripts/version.sh` agrega `?v=<fecha>` a CSS, JS y logos para que los navegadores (sobre todo Safari en iPhone) no muestren versiones viejas.
+
+## Logos
+
+- `assets/img/logo.svg`: línea anatómica, para páginas blancas.
+- `assets/img/logo-oscuro.svg`: emblema morado, para páginas moradas (`<body class="theme-dark">`), pie de página y diapositivas.
