@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Sección · Echo Study</title>
+</head>
+<body>
+  <div id="es-header"></div>
+  <main>
+    <section class="topic-hero stripes">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Inicio</a> / <span id="sec-crumb">Sección</span></div>
+        <span class="pill pill-outline" id="sec-tag">Próximamente</span>
+        <h1 class="display" id="sec-title" style="font-size:clamp(2.2rem,5.5vw,4.2rem);margin:18px 0 16px">Sección</h1>
+        <p class="lead" id="sec-desc"></p>
+        <div class="hero-actions"><a class="btn btn-primary" href="index.html#temas">Ver temas →</a></div>
+      </div>
+    </section>
+    <section class="on-light">
+      <div class="container">
+        <div class="empty-slot" style="min-height:220px"><div><strong>En construcción</strong>Esta sección se irá llenando a medida que avancemos con los temas.</div></div>
+      </div>
+    </section>
+  </main>
+    <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html" style="font-size:1.1rem"><img class="mark" src="assets/img/logo-claro.svg" alt="" style="width:32px;height:32px"><span><b>Echo</b> <span>Study</span></span></a>
+      <span>Entrenamiento avanzado en ecocardiografía · <span data-year></span></span>
+    </div>
+  </footer>
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/temas.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const S = {
+        presentaciones: ["Presentaciones", "Todas las presentaciones del entrenamiento, listas para proyectar en pantalla completa."],
+        casos: ["Casos clínicos", "Casos reales con imágenes, encuesta y discusión de la interpretación correcta."],
+        valores: ["Valores de referencia", "Tablas rápidas de valores normales y puntos de corte según las guías vigentes."],
+        "calc-masa": ["Masa ventricular izquierda", "Calculadora de masa e índice de masa del VI con geometría ventricular."],
+        "calc-continuidad": ["Área valvular", "Ecuación de continuidad para el área valvular aórtica."],
+        "calc-bernoulli": ["Gradientes y presiones", "Ecuación de Bernoulli simplificada, PSAP y gradientes transvalvulares."],
+        bibliografia: ["Bibliografía", "Guías y artículos de referencia verificados de cada tema."],
+        glosario: ["Glosario", "Términos de ecocardiografía explicados de forma breve."],
+        atlas: ["Atlas de imágenes", "Ventanas, planos y hallazgos ecocardiográficos organizados por tema."],
+        autoevaluacion: ["Autoevaluación", "Preguntas de repaso para medir el avance en cada tema."],
+        acerca: ["Acerca de Echo Study", "Entrenamiento avanzado en ecocardiografía, a cargo de Kevin, MD Internista · Cardiólogo."],
+      };
+      const k = new URLSearchParams(location.search).get("s");
+      const d = S[k] || ["Sección no encontrada", "Revisa el enlace o vuelve al inicio."];
+      document.title = d[0] + " · Echo Study";
+      document.getElementById("sec-title").textContent = d[0];
+      document.getElementById("sec-crumb").textContent = d[0];
+      document.getElementById("sec-desc").textContent = d[1];
+      if (k === "acerca") document.getElementById("sec-tag").textContent = "Echo Study";
+    })();
+  </script>
+</body>
+</html>

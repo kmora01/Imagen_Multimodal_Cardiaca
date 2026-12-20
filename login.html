@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Iniciar sesión · Echo Study</title>
+  <style>
+    .auth-wrap { min-height: calc(100vh - 72px); display: grid; place-items: center; padding: 40px 20px; background: var(--es-cloud); }
+    .auth { width: min(980px, 100%); display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-radius: 32px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(55,0,60,.5); }
+    .auth-art { position: relative; padding: 44px; color: #fff; background: var(--es-grad-deep); display: flex; flex-direction: column; justify-content: space-between; gap: 30px; overflow: hidden; }
+    .auth-art::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(125deg, rgba(255,255,255,.06) 0 70px, transparent 70px 170px); pointer-events: none; }
+    .auth-art > * { position: relative; z-index: 1; }
+    .auth-art .glow { position: absolute; width: 360px; height: 360px; right: -120px; bottom: -120px; border-radius: 50%; background: var(--es-grad-aurora); filter: blur(60px); opacity: .55; z-index: 0; }
+    .auth-art h2 { font-size: 2.4rem; line-height: 1.02; margin: 0; font-weight: 300; }
+    .auth-art h2 b { font-weight: 800; }
+    .auth-art ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: rgba(255,255,255,.85); }
+    .auth-art li::before { content: "✓"; color: var(--es-green); font-weight: 700; margin-right: 10px; }
+    .auth-form { padding: 44px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--es-cloud); padding: 5px; border-radius: 999px; margin-bottom: 28px; }
+    .tabs button { font: inherit; font-weight: 600; border: 0; background: none; color: var(--es-purple); padding: 10px; border-radius: 999px; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 4px 14px -6px rgba(55,0,60,.35); }
+    .field { display: grid; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: .9rem; font-weight: 600; }
+    .field input { font: inherit; color: var(--es-purple); padding: 13px 18px; border-radius: 14px; border: 1.5px solid var(--es-mist); outline: 0; transition: border-color .2s, box-shadow .2s; }
+    .field input:focus { border-color: var(--es-violet); box-shadow: 0 0 0 4px rgba(150,60,255,.15); }
+    .only-reg { display: none; } .reg .only-reg { display: grid; }
+    .auth-form .btn { width: 100%; justify-content: center; }
+    .or { display: flex; align-items: center; gap: 12px; color: var(--es-text-muted); font-size: .85rem; margin: 18px 0; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--es-mist); }
+    .google { background: #fff; color: var(--es-purple); box-shadow: inset 0 0 0 1.5px var(--es-mist); }
+    .notice { display: none; margin-top: 16px; padding: 12px 16px; border-radius: 14px; background: rgba(150,60,255,.1); font-size: .92rem; }
+    .notice.show { display: block; }
+    .back { display: inline-block; margin-top: 22px; font-size: .9rem; color: var(--es-text-muted); }
+    @media (max-width: 800px) { .auth { grid-template-columns: 1fr; } .auth-art { padding: 32px; } .auth-art ul { display: none; } .auth-form { padding: 30px 24px; } }
+  </style>
+</head>
+<body>
+  <div id="es-header"></div>
+  <main class="auth-wrap">
+    <div class="auth">
+      <div class="auth-art">
+        <div class="glow"></div>
+        <img src="assets/img/logo-claro.svg" alt="" width="72" height="72">
+        <h2>Tu entrenamiento<br><b>en ecocardiografía</b></h2>
+        <ul>
+          <li>Acceso a todas las presentaciones</li>
+          <li>Seguimiento de tu avance por tema</li>
+          <li>Casos clínicos y autoevaluación</li>
+          <li>Encuestas en vivo durante las sesiones</li>
+        </ul>
+      </div>
+      <form class="auth-form" id="auth" autocomplete="off" novalidate>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-mode="login">Iniciar sesión</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="registro">Crear cuenta</button>
+        </div>
+        <div class="field only-reg"><label for="f-name">Nombre completo</label><input id="f-name" name="nombre" autocomplete="off"></div>
+        <div class="field"><label for="f-user">Usuario o correo</label><input id="f-user" name="usuario" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <div class="field"><label for="f-pass">Contraseña</label><input id="f-pass" name="clave" type="password" autocomplete="new-password"></div>
+        <button class="btn btn-primary" type="submit" id="f-submit">Iniciar sesión</button>
+        <div class="or">o</div>
+        <button class="btn google" type="button" id="f-google">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Continuar con Google
+        </button>
+        <p class="notice" id="f-notice" role="status">El acceso con cuenta se activará pronto. Mientras tanto, todo el contenido está abierto.</p>
+        <a class="back" href="index.html">← Volver al inicio</a>
+      </form>
+    </div>
+  </main>
+  <script src="assets/js/header.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("auth");
+      const tabs = form.querySelectorAll("[data-mode]");
+      const submit = document.getElementById("f-submit");
+      const notice = document.getElementById("f-notice");
+      function setMode(m) {
+        tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.mode === m));
+        form.classList.toggle("reg", m === "registro");
+        submit.textContent = m === "registro" ? "Crear cuenta" : "Iniciar sesión";
+        document.title = (m === "registro" ? "Crear cuenta" : "Iniciar sesión") + " · Echo Study";
+      }
+      tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
+      setMode(new URLSearchParams(location.search).get("modo") === "registro" ? "registro" : "login");
+      form.addEventListener("submit", (e) => { e.preventDefault(); notice.classList.add("show"); });
+      document.getElementById("f-google").addEventListener("click", () => notice.classList.add("show"));
+    })();
+  </script>
+</body>
+</html>
