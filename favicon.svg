@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Echo Study">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#D7FF2E"/><stop offset=".4" stop-color="#00FF85"/>
-      <stop offset=".75" stop-color="#04F5FF"/><stop offset="1" stop-color="#963CFF"/>
+    <linearGradient id="es-g" x1="6" y1="6" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00D4A0"/>
+      <stop offset=".35" stop-color="#04C8F0"/>
+      <stop offset=".7" stop-color="#963CFF"/>
+      <stop offset="1" stop-color="#E90052"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="url(#g)"/>
-  <!-- abanico de ultrasonido -->
-  <path d="M32 12 L14 44 A26 26 0 0 0 50 44 Z" fill="#37003C"/>
-  <path d="M20.5 40 A16 16 0 0 0 43.5 40" fill="none" stroke="#04F5FF" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M24.5 33 A10 10 0 0 0 39.5 33" fill="none" stroke="#00FF85" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M28.5 26 A4.5 4.5 0 0 0 35.5 26" fill="none" stroke="#D7FF2E" stroke-width="2.6" stroke-linecap="round"/>
-  <!-- trazo ECG -->
-  <path d="M8 53 H22 L25 48 L29 57 L33 46 L36 53 H56" fill="none" stroke="#37003C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <style>.heart{fill:none;stroke:url(#es-g);stroke-width:4;stroke-linejoin:round}.arc{fill:none;stroke:#37003C;stroke-width:3;stroke-linecap:round}.probe{fill:#37003C}</style>
+  <path class="heart" pathLength="1"
+        d="M32 15 C29 10 25 7 19 7 C11.5 7 6 12.5 6 20 C6 33 20 43 32 55 C44 43 58 33 58 20 C58 12.5 52.5 7 45 7 C39 7 35 10 32 15 Z"/>
+  <path class="arc"    d="M26.3 20.7 A8 8 0 0 0 37.7 20.7"/>
+  <path class="arc a2" d="M22 25 A14 14 0 0 0 42 25"/>
+  <path class="arc a3" d="M17.9 29.1 A20 20 0 0 0 46.1 29.1"/>
+  <circle class="probe" cx="32" cy="15" r="2.6"/>
 </svg>

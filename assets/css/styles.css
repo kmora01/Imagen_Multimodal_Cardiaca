@@ -88,10 +88,12 @@ a { color: inherit; }
   box-shadow: 0 6px 24px -18px rgba(55,0,60,.5);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
-.brand .mark { width: 40px; height: 40px; }
-.brand b { font-weight: 800; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.4rem; letter-spacing: .01em; }
+.brand .mark { width: 42px; height: 42px; }
+.brand b { font-weight: 600; }
 .brand span { font-weight: 300; }
+.brand span span { color: var(--es-violet-2); }
+.site-footer .brand span span { color: var(--es-cyan); }
 .nav-links { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
   text-decoration: none; font-weight: 500; padding: 9px 16px; border-radius: var(--es-radius-pill);
