@@ -99,7 +99,7 @@
     const prev = temas[idx - 1], next = temas[idx + 1];
 
     topicRoot.innerHTML = `
-      <section class="topic-hero stripes" style="background:var(--es-grad-deep)">
+      <section class="topic-hero stripes">
         <div class="container">
           <div class="breadcrumb"><a href="index.html">Inicio</a> / <a href="index.html#temas">Temas</a> / ${esc(t.modulo)}</div>
           <span class="pill pill-outline">Tema ${pad(t.numero)} · ${esc(t.modulo)}</span>
