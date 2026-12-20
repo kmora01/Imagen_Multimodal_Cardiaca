@@ -1,16 +1,18 @@
 /* ==========================================================
-   Registro de temas de Echo Study
+   Registro de temas de Imagen Multimodal Cardíaca
    ----------------------------------------------------------
    Para agregar un tema nuevo, añade un objeto a la lista.
    - id:        identificador corto (sin espacios); también es la
                 carpeta de la presentación: presentaciones/<id>/
    - estado:    "listo" (tiene presentación) | "preparacion"
+   - modalidad: eco | tc | rm   (ver ECHO_MODALIDADES)
    - portada:   energy | wave | violet | deep | aurora
    ========================================================== */
 window.ECHO_TEMAS = [
   {
     id: "metodos-fisicos",
     numero: 1,
+    modalidad: "eco",
     titulo: "Métodos físicos en ecocardiografía",
     modulo: "Fundamentos",
     resumen:
@@ -28,4 +30,11 @@ window.ECHO_TEMAS = [
   }
 ];
 
-window.ECHO_MODULOS = ["Fundamentos", "Función ventricular", "Valvulopatías", "Cardiopatías", "Técnicas avanzadas"];
+window.ECHO_MODALIDADES = [
+  { id: "eco", nombre: "Ecocardiografía", corto: "Eco", portada: "energy",
+    desc: "Física del ultrasonido, función ventricular, valvulopatías, Doppler y técnicas avanzadas." },
+  { id: "tc", nombre: "Tomografía cardíaca", corto: "TC", portada: "wave",
+    desc: "Score de calcio, angiotomografía coronaria, estructuras y planeación de procedimientos." },
+  { id: "rm", nombre: "Resonancia magnética cardíaca", corto: "RM", portada: "violet",
+    desc: "Secuencias, función, realce tardío, mapeo T1/T2 y caracterización tisular." },
+];

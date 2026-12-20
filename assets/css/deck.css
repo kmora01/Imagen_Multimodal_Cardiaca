@@ -1,4 +1,4 @@
-/* Echo Study · motor de presentaciones (lienzo 1920×1080 escalado) */
+/* Imagen Multimodal Cardíaca · motor de presentaciones (lienzo 1920×1080 escalado) */
 @import url("styles.css");
 html, body { height: 100%; overflow: hidden; background: #120215; }
 .deck { position: fixed; inset: 0; overflow: hidden; }

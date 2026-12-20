@@ -1,5 +1,5 @@
 /* ==========================================================
-   Echo Study · Sistema de diseño
+   Imagen Multimodal Cardíaca · Sistema de diseño
    Morados profundos + degradados lima → verde → cian → violeta
    Tipografía geométrica redondeada (Outfit)
    ========================================================== */
@@ -85,6 +85,9 @@ a { color: inherit; }
 .brand .mark { width: 48px; height: 48px; }
 .brand b { font-weight: 600; }
 .brand span { font-weight: 300; }
+.brand .wm { display: flex; flex-direction: column; line-height: 1.02; font-size: 1.02rem; letter-spacing: .005em; }
+.brand .wm b { font-weight: 700; white-space: nowrap; }
+.brand .wm span { font-weight: 300; font-size: 1.32em; letter-spacing: .01em; }
 .brand span span { color: var(--es-violet-2); }
 .site-footer .brand span span { color: var(--es-cyan); }
 .btn-grad-outline {
@@ -258,6 +261,21 @@ section { padding: clamp(60px, 8vw, 100px) 0; }
 .empty-slot strong { display: block; color: var(--es-purple); font-size: 1.1rem; }
 .no-results { display: none; padding: 30px; text-align: center; color: rgba(55,0,60,.6); }
 
+/* ---------- Modalidades ---------- */
+.mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.mod-card {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: var(--es-radius-lg); padding: 28px; min-height: 300px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px; text-decoration: none; color: var(--es-purple);
+  box-shadow: 0 24px 44px -30px rgba(55,0,60,.6); transition: transform .2s;
+}
+.mod-card:hover { transform: translateY(-4px); }
+.mod-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(125deg, rgba(255,255,255,.14) 0 60px, transparent 60px 140px); }
+.mod-card.cover-violet { color: #fff; }
+.mod-abbr { font-size: 4.4rem; font-weight: 800; line-height: .9; letter-spacing: -.03em; }
+.mod-card h3 { font-size: 1.45rem; margin: 0 0 6px; }
+.mod-card p { margin: 0 0 16px; opacity: .85; }
+.mod-card.cover-violet .pill-light { background: #fff; }
+
 /* ---------- Metodología ---------- */
 .method { background: var(--es-white); }
 .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -327,12 +345,15 @@ section { padding: clamp(60px, 8vw, 100px) 0; }
   .hero-grid, .topic-layout { grid-template-columns: 1fr; }
   .hero-visual { max-width: 440px; }
   .method-grid { grid-template-columns: repeat(2, 1fr); }
+  .mod-grid { grid-template-columns: 1fr; }
+  .mod-card { min-height: 0; }
 }
 @media (max-width: 720px) {
   .es-top { gap: 10px; height: 64px; }
   .es-actions .signin { display: none; }
   .es-actions .btn-grad-outline { padding: 7px 14px; }
   .brand { font-size: 1.2rem; }
+  .brand .wm { font-size: .82rem; }
   .brand .mark { width: 36px; height: 36px; }
   .icon-btn { width: 40px; height: 40px; }
   .method-grid { grid-template-columns: 1fr; }

@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="favicon.svg?v=202612201713" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=202612201716" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=202612201713">
-  <title>Iniciar sesión · Echo Study</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=202612201716">
+  <title>Iniciar sesión · Imagen Multimodal Cardíaca</title>
   <style>
     .auth-wrap { min-height: calc(100vh - 72px); display: grid; place-items: center; padding: 40px 20px; background: var(--es-cloud); }
     .auth { width: min(980px, 100%); display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-radius: 32px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(55,0,60,.5); }
@@ -45,8 +45,8 @@
     <div class="auth">
       <div class="auth-art">
         <div class="glow"></div>
-        <img src="assets/img/logo-oscuro.svg?v=202612201713" alt="" width="72" height="72">
-        <h2>Tu entrenamiento<br><b>en ecocardiografía</b></h2>
+        <img src="assets/img/logo-oscuro.svg?v=202612201716" alt="" width="72" height="72">
+        <h2>Tu entrenamiento<br><b>en imagen cardíaca</b></h2>
         <ul>
           <li>Acceso a todas las presentaciones</li>
           <li>Seguimiento de tu avance por tema</li>
@@ -73,7 +73,7 @@
       </form>
     </div>
   </main>
-  <script src="assets/js/header.js?v=202612201713"></script>
+  <script src="assets/js/header.js?v=202612201716"></script>
   <script>
     (function () {
       const form = document.getElementById("auth");
@@ -84,7 +84,7 @@
         tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.mode === m));
         form.classList.toggle("reg", m === "registro");
         submit.textContent = m === "registro" ? "Crear cuenta" : "Iniciar sesión";
-        document.title = (m === "registro" ? "Crear cuenta" : "Iniciar sesión") + " · Echo Study";
+        document.title = (m === "registro" ? "Crear cuenta" : "Iniciar sesión") + " · Imagen Multimodal Cardíaca";
       }
       tabs.forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
       setMode(new URLSearchParams(location.search).get("modo") === "registro" ? "registro" : "login");

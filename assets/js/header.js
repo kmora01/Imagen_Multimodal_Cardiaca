@@ -1,9 +1,17 @@
-/* Echo Study · encabezado, barra de secciones y menú lateral
+/* Imagen Multimodal Cardíaca · encabezado, barra de secciones y menú lateral
    Edita NAV para cambiar las secciones en todo el sitio. */
 (function () {
   const NAV = [
     { t: "Inicio", h: "index.html" },
     { t: "Temas", h: "index.html#temas" },
+    {
+      t: "Modalidades",
+      sub: [
+        { t: "Ecocardiografía", h: "index.html?mod=eco#temas" },
+        { t: "Tomografía cardíaca", h: "index.html?mod=tc#temas" },
+        { t: "Resonancia magnética cardíaca", h: "index.html?mod=rm#temas" },
+      ],
+    },
     { t: "Presentaciones", h: "seccion.html?s=presentaciones" },
     { t: "Casos clínicos", h: "seccion.html?s=casos" },
     { t: "Valores de referencia", h: "seccion.html?s=valores" },
@@ -16,9 +24,9 @@
       ],
     },
     { t: "Bibliografía", h: "seccion.html?s=bibliografia" },
-    { t: "Metodología", h: "index.html#metodologia" },
   ];
   const MORE = [
+    { t: "Metodología", h: "index.html#metodologia" },
     { t: "Glosario", h: "seccion.html?s=glosario" },
     { t: "Atlas de imágenes", h: "seccion.html?s=atlas" },
     { t: "Autoevaluación", h: "seccion.html?s=autoevaluacion" },
@@ -26,7 +34,7 @@
   ];
 
   const dark = document.body.classList.contains("theme-dark");
-  const LOGO = dark ? "assets/img/logo-oscuro.svg?v=202612201713" : "assets/img/logo.svg?v=202612201713";
+  const LOGO = dark ? "assets/img/logo-oscuro.svg?v=202612201716" : "assets/img/logo.svg?v=202612201716";
   const here = location.pathname.split("/").pop() + location.search;
   const isCur = (h) => !h.includes("#") && h === (here || "index.html");
   const chev = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -50,7 +58,7 @@
       <button class="icon-btn" id="es-burger" aria-label="Abrir menú" aria-controls="es-drawer" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="brand" href="index.html"><img class="mark" src="${LOGO}" alt=""><span><b>Echo</b> <span>Study</span></span></a>
+      <a class="brand" href="index.html"><img class="mark" src="${LOGO}" alt=""><span class="wm"><b>Imagen Multimodal</b> <span>Cardíaca</span></span></a>
       <div class="es-actions">
         <a class="icon-btn" href="index.html#temas" aria-label="Buscar tema" data-search>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -68,14 +76,14 @@
   <div class="es-scrim" id="es-scrim" hidden></div>
   <aside class="es-drawer" id="es-drawer" aria-label="Menú" aria-hidden="true">
     <div class="drawer-head">
-      <a class="brand" href="index.html"><img class="mark" src="${LOGO}" alt=""><span><b>Echo</b> <span>Study</span></span></a>
+      <a class="brand" href="index.html"><img class="mark" src="${LOGO}" alt=""><span class="wm"><b>Imagen Multimodal</b> <span>Cardíaca</span></span></a>
       <button class="icon-btn" id="es-close" aria-label="Cerrar menú">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <div class="drawer-auth">
       <a class="btn btn-primary" href="login.html">Iniciar sesión</a>
-      <a class="btn-grad-outline" href="login.html?modo=registro">Únete a Echo Study</a>
+      <a class="btn-grad-outline" href="login.html?modo=registro">Crear una cuenta</a>
     </div>
     <ul class="drawer-list">${drawerItems}</ul>
     <div class="drawer-label">Más</div>

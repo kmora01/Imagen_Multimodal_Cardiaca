@@ -1,4 +1,4 @@
-/* Echo Study · lógica del sitio */
+/* Imagen Multimodal Cardíaca · lógica del sitio */
 (function () {
   const temas = window.ECHO_TEMAS || [];
   const pad = (n) => String(n).padStart(2, "0");
@@ -15,17 +15,33 @@
     if (k === "diapositivas") el.textContent = temas.reduce((a, t) => a + (t.diapositivas || 0), 0);
   });
 
+  const modName = (t) => ((window.ECHO_MODALIDADES || []).find((m) => m.id === t.modalidad) || {}).corto || "";
+
+  /* ---------- Modalidades (portada) ---------- */
+  const modBox = document.getElementById("modalidades-grid");
+  if (modBox) {
+    modBox.innerHTML = (window.ECHO_MODALIDADES || []).map((m) => {
+      const n = temas.filter((t) => t.modalidad === m.id).length;
+      return `<a class="mod-card cover-${esc(m.portada)}" href="index.html?mod=${m.id}#temas">
+        <span class="mod-abbr">${esc(m.corto)}</span>
+        <div><h3>${esc(m.nombre)}</h3><p>${esc(m.desc)}</p>
+        <span class="pill ${n ? "pill-dark" : "pill-light"}">${n ? n + (n === 1 ? " tema" : " temas") : "Próximamente"}</span></div>
+      </a>`;
+    }).join("");
+  }
+
   /* ---------- Página principal: rejilla de temas ---------- */
   const grid = document.getElementById("topics-grid");
   if (grid) {
     const chipsBox = document.getElementById("module-chips");
     const search = document.getElementById("topic-search");
     const noRes = document.getElementById("no-results");
-    let modulo = "Todos";
+    const MODS = window.ECHO_MODALIDADES || [];
+    let modulo = new URLSearchParams(location.search).get("mod") || "Todos";
+    if (!MODS.some((m) => m.id === modulo)) modulo = "Todos";
 
-    const modulos = ["Todos", ...new Set(temas.map((t) => t.modulo))];
-    chipsBox.innerHTML = modulos
-      .map((m) => `<button class="chip" type="button" aria-pressed="${m === "Todos"}" data-mod="${esc(m)}">${esc(m)}</button>`)
+    chipsBox.innerHTML = [{ id: "Todos", nombre: "Todas" }, ...MODS]
+      .map((m) => `<button class="chip" type="button" aria-pressed="${m.id === modulo}" data-mod="${esc(m.id)}">${esc(m.nombre)}</button>`)
       .join("");
     chipsBox.addEventListener("click", (e) => {
       const b = e.target.closest(".chip");
@@ -46,7 +62,7 @@
             <div class="topic-num">${pad(t.numero)}</div>
           </div>
           <div class="topic-body">
-            <span class="eyebrow" style="color:#7B2FF7">${esc(t.modulo)}</span>
+            <span class="eyebrow" style="color:#7B2FF7">${esc(modName(t))} · ${esc(t.modulo)}</span>
             <h3 class="h3">${esc(t.titulo)}</h3>
             <p>${esc(t.resumen)}</p>
             <div class="topic-meta">
@@ -60,7 +76,7 @@
     function render() {
       const q = search.value.trim().toLowerCase();
       const list = temas
-        .filter((t) => modulo === "Todos" || t.modulo === modulo)
+        .filter((t) => modulo === "Todos" || t.modalidad === modulo)
         .filter((t) => !q || (t.titulo + " " + t.resumen + " " + t.modulo).toLowerCase().includes(q))
         .sort((a, b) => a.numero - b.numero);
       grid.innerHTML =
@@ -82,7 +98,7 @@
       topicRoot.innerHTML = `<section class="topic-hero stripes"><div class="container"><h1 class="h2">Tema no encontrado</h1><p class="lead">Revisa el enlace o vuelve al <a href="index.html#temas">listado de temas</a>.</p></div></section>`;
       return;
     }
-    document.title = `${t.titulo} · Echo Study`;
+    document.title = `${t.titulo} · Imagen Multimodal Cardíaca`;
     const listo = t.estado === "listo";
     const deckUrl = `presentaciones/${encodeURIComponent(t.id)}/index.html`;
     const idx = temas.findIndex((x) => x.id === t.id);
@@ -92,7 +108,7 @@
       <section class="topic-hero stripes">
         <div class="container">
           <div class="breadcrumb"><a href="index.html">Inicio</a> / <a href="index.html#temas">Temas</a> / ${esc(t.modulo)}</div>
-          <span class="pill pill-outline">Tema ${pad(t.numero)} · ${esc(t.modulo)}</span>
+          <span class="pill pill-outline">Tema ${pad(t.numero)} · ${esc(modName(t))} · ${esc(t.modulo)}</span>
           <h1 class="display" style="font-size:clamp(2.2rem,5.5vw,4.2rem);margin:18px 0 16px">${esc(t.titulo)}</h1>
           <p class="lead">${esc(t.resumen)}</p>
           <div class="hero-actions">
@@ -118,6 +134,7 @@
             <div class="panel">
               <h3 class="h3">Ficha</h3>
               <ul style="list-style:none;padding:0">
+                <li><b>Modalidad:</b> ${esc(modName(t))}</li>
                 <li><b>Módulo:</b> ${esc(t.modulo)}</li>
                 <li><b>Diapositivas:</b> ${t.diapositivas || "—"}</li>
                 <li><b>Duración:</b> ${esc(t.duracion || "—")}</li>

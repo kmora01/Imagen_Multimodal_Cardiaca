@@ -1,6 +1,6 @@
-# Echo Study
+# Imagen Multimodal Cardíaca
 
-Sitio web con los temas de estudio y las presentaciones del entrenamiento avanzado en ecocardiografía.
+Sitio web con los temas de estudio y las presentaciones del entrenamiento avanzado en imagen cardíaca (eco, TC y RM).
 
 Sitio estático (HTML, CSS y JavaScript sin dependencias), listo para GitHub Pages.
 

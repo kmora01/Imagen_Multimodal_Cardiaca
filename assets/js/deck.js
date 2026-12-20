@@ -1,4 +1,4 @@
-/* Echo Study · navegación de presentaciones
+/* Imagen Multimodal Cardíaca · navegación de presentaciones
    ← → / espacio / clic: avanzar · F: pantalla completa · Inicio/Fin
    La URL guarda la diapositiva actual (#3) */
 (function () {
