@@ -82,7 +82,7 @@ a { color: inherit; }
 
 /* ---------- Encabezado ---------- */
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.4rem; letter-spacing: .01em; color: inherit; }
-.brand .mark { width: 42px; height: 42px; }
+.brand .mark { width: 48px; height: 48px; }
 .brand b { font-weight: 600; }
 .brand span { font-weight: 300; }
 .brand span span { color: var(--es-violet-2); }
@@ -297,6 +297,25 @@ section { padding: clamp(60px, 8vw, 100px) 0; }
 }
 .deck-frame iframe { width: 100%; height: 100%; border: 0; }
 .deck-placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 30px; background: var(--es-grad-deep); color: var(--es-white); }
+
+/* ---------- Tema oscuro (páginas moradas): <body class="theme-dark"> ----------
+   El encabezado usa automáticamente el logo emblema (logo-oscuro.svg). */
+.theme-dark { background: var(--es-ink); color: #fff; --es-text-muted: rgba(255,255,255,.72); }
+.theme-dark .es-header { background: rgba(31,4,35,.92); }
+.theme-dark .es-bar { background: var(--es-ink); border-color: rgba(255,255,255,.1); }
+.theme-dark .es-bar a, .theme-dark .es-bar button, .theme-dark .signin { color: #fff; }
+.theme-dark .es-bar a:hover, .theme-dark .es-bar button:hover, .theme-dark .es-bar button[aria-expanded="true"] { background: rgba(255,255,255,.08); }
+.theme-dark .dropdown { background: var(--es-plum); border-color: rgba(150,60,255,.4); }
+.theme-dark .icon-btn { background: rgba(255,255,255,.1); color: #fff; }
+.theme-dark .btn-grad-outline { color: #fff; background: linear-gradient(var(--es-ink),var(--es-ink)) padding-box, var(--es-grad-aurora) border-box; }
+.theme-dark .brand span span { color: var(--es-cyan); }
+.theme-dark .eyebrow { color: var(--es-green); }
+.theme-dark .topic-hero, .theme-dark .hero, .theme-dark .method { background: var(--es-grad-deep); }
+.theme-dark .stripes::before { background: repeating-linear-gradient(125deg, rgba(255,255,255,.06) 0 120px, transparent 120px 260px); }
+.theme-dark .pill-outline { color: #fff; }
+.theme-dark .btn-primary { background: #fff; color: var(--es-purple); }
+.theme-dark .btn-ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+.theme-dark .method-step { background: rgba(255,255,255,.05); border-color: rgba(150,60,255,.45); box-shadow: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) { .es-bar { display: none; } }

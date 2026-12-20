@@ -25,6 +25,8 @@
     { t: "Acerca de", h: "seccion.html?s=acerca" },
   ];
 
+  const dark = document.body.classList.contains("theme-dark");
+  const LOGO = dark ? "assets/img/logo-oscuro.svg" : "assets/img/logo.svg";
   const here = location.pathname.split("/").pop() + location.search;
   const isCur = (h) => !h.includes("#") && h === (here || "index.html");
   const chev = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -48,7 +50,7 @@
       <button class="icon-btn" id="es-burger" aria-label="Abrir menú" aria-controls="es-drawer" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="brand" href="index.html"><img class="mark" src="assets/img/logo.svg" alt=""><span><b>Echo</b> <span>Study</span></span></a>
+      <a class="brand" href="index.html"><img class="mark" src="${LOGO}" alt=""><span><b>Echo</b> <span>Study</span></span></a>
       <div class="es-actions">
         <a class="icon-btn" href="index.html#temas" aria-label="Buscar tema" data-search>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -66,7 +68,7 @@
   <div class="es-scrim" id="es-scrim" hidden></div>
   <aside class="es-drawer" id="es-drawer" aria-label="Menú" aria-hidden="true">
     <div class="drawer-head">
-      <a class="brand" href="index.html"><img class="mark" src="assets/img/logo.svg" alt=""><span><b>Echo</b> <span>Study</span></span></a>
+      <a class="brand" href="index.html"><img class="mark" src="${LOGO}" alt=""><span><b>Echo</b> <span>Study</span></span></a>
       <button class="icon-btn" id="es-close" aria-label="Cerrar menú">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>

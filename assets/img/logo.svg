@@ -1,32 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Echo Study">
-  <defs>
-    <linearGradient id="es-g" x1="6" y1="6" x2="58" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00D4A0"/>
-      <stop offset=".35" stop-color="#04C8F0"/>
-      <stop offset=".7" stop-color="#963CFF"/>
-      <stop offset="1" stop-color="#E90052"/>
-    </linearGradient>
-  </defs>
-  <style>
-    .heart { fill: none; stroke: url(#es-g); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round;
-             stroke-dasharray: 1; stroke-dashoffset: 1; transform-origin: 32px 30px;
-             animation: draw 1.6s cubic-bezier(.6,0,.2,1) forwards, beat 2.4s ease-in-out 1.6s infinite; }
-    .arc { fill: none; stroke: #37003C; stroke-width: 2.4; stroke-linecap: round; transform-origin: 32px 15px; opacity: 0;
-           animation: ripple 2.4s ease-out 1.2s infinite; }
-    .a2 { animation-delay: 1.45s; } .a3 { animation-delay: 1.7s; }
-    .probe { fill: #37003C; transform-origin: 32px 15px; animation: pop .5s ease-out .9s both; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes beat { 0%,100% { transform: scale(1); } 8% { transform: scale(1.05); } 16% { transform: scale(1); } 24% { transform: scale(1.03); } 32% { transform: scale(1); } }
-    @keyframes ripple { 0% { opacity: 0; transform: scale(.6); } 20% { opacity: 1; } 70% { opacity: .15; transform: scale(1.08); } 100% { opacity: 0; transform: scale(1.1); } }
-    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
-    @media (prefers-reduced-motion: reduce) {
-      .heart, .arc, .probe { animation: none; stroke-dashoffset: 0; opacity: 1; }
-    }
-  </style>
-  <path class="heart" pathLength="1"
-        d="M32 15 C29 10 25 7 19 7 C11.5 7 6 12.5 6 20 C6 33 20 43 32 55 C44 43 58 33 58 20 C58 12.5 52.5 7 45 7 C39 7 35 10 32 15 Z"/>
-  <path class="arc"    d="M26.3 20.7 A8 8 0 0 0 37.7 20.7"/>
-  <path class="arc a2" d="M22 25 A14 14 0 0 0 42 25"/>
-  <path class="arc a3" d="M17.9 29.1 A20 20 0 0 0 46.1 29.1"/>
-  <circle class="probe" cx="32" cy="15" r="2.6"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Echo Study"><defs><linearGradient id="gA" x1="20" y1="10" x2="190" y2="195" gradientUnits="userSpaceOnUse">
+ <stop offset="0" stop-color="#00C9A7"/><stop offset=".4" stop-color="#2E9BFF"/><stop offset=".75" stop-color="#963CFF"/><stop offset="1" stop-color="#E90052"/></linearGradient></defs><style>
+ .beat{transform-origin:108px 130px;animation:beat 1.6s ease-in-out infinite}
+ .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s cubic-bezier(.6,0,.2,1) forwards}
+ .w{opacity:0;transform-origin:132px 190px;animation:w 1.6s ease-out infinite}
+ .w2{animation-delay:.25s}.w3{animation-delay:.5s}
+ .flow{stroke-dasharray:22 5;animation:flow 1.6s linear infinite}
+ @keyframes beat{0%,100%{transform:scale(1)}10%{transform:scale(1.035)}20%{transform:scale(1)}30%{transform:scale(1.02)}40%{transform:scale(1)}}
+ @keyframes draw{to{stroke-dashoffset:0}}
+ @keyframes w{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translate(-4px,-8px)}}
+ @keyframes flow{to{stroke-dashoffset:-27}}
+ @media (prefers-reduced-motion:reduce){*{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+</style><path d="M30 108 C44 100 60 100 70 104" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round"/><g class="beat"><path class="" d="M156 96 L176 92" fill="none" stroke="url(#gA)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M156 96 L176 92" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M160 110 L180 110" fill="none" stroke="url(#gA)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M160 110 L180 110" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M72 92 L70 36" fill="none" stroke="url(#gA)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M72 92 L70 36" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M104 88 C102 62 100 42 112 33 C124 24 142 30 147 46 L152 78" fill="none" stroke="url(#gA)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M104 88 C102 62 100 42 112 33 C124 24 142 30 147 46 L152 78" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M109 36 L104 14" fill="none" stroke="url(#gA)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M109 36 L104 14" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M121 29 L121 9" fill="none" stroke="url(#gA)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M121 29 L121 9" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M134 31 L141 12" fill="none" stroke="url(#gA)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M134 31 L141 12" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 82 C48 96 44 124 54 146 C64 168 88 184 108 190 C116 192 122 188 130 178 C150 154 166 128 162 104 C159 86 148 76 132 74 C120 72 110 76 100 80 C88 76 74 76 64 82 Z" fill="#FFFFFF" stroke="url(#gA)" stroke-width="3" stroke-linejoin="round"/><path d="M64 82 C55 90 57 106 70 107" fill="none" stroke="url(#gA)" stroke-width="2.4" stroke-linecap="round"/><path d="M140 80 C151 77 158 85 151 94" fill="none" stroke="url(#gA)" stroke-width="2.4" stroke-linecap="round"/><path class="" d="M122 104 L136 96" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M118 104 C108 110 100 112 92 110" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M113 172 L120 180" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M117 92 C114 120 112 150 111 186" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M115 118 L130 127" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M114 139 L99 150" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M112 160 L127 168" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M72 108 C78 132 88 158 104 182" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M80 132 L92 128" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M134 100 C142 120 146 140 140 158" fill="none" stroke="url(#gA)" stroke-width="1.8" stroke-linecap="round"/><path class="" d="M118 94 C121 80 130 70 146 65 L172 60" fill="none" stroke="url(#gA)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M118 94 C121 80 130 70 146 65 L172 60" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M152 64 L162 80" fill="none" stroke="url(#gA)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="" d="M152 64 L162 80" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path class="draw" pathLength="1" d="M180 170 C198 160 200 128 180 118 C150 104 90 140 40 132 C22 129 18 114 30 108" fill="none" stroke="#37003C" stroke-width="3" stroke-linecap="round"/><g transform="translate(146 186) rotate(-25)">
+      <rect x="28" y="-4.5" width="10" height="9" rx="2" fill="#37003C"/>
+      <rect x="0" y="-7" width="31" height="14" rx="7" fill="#FFFFFF" stroke="#37003C" stroke-width="2.2"/>
+      <rect x="-13" y="-10" width="16" height="20" rx="5" fill="#F4F2F6" stroke="#37003C" stroke-width="2.2"/>
+      <rect x="-15.5" y="-6" width="3" height="12" rx="1.5" fill="#37003C"/>
+    </g><path class="w w1" d="M124 182 A10 10 0 0 1 128 172" fill="none" stroke="#963CFF" stroke-width="2.4" stroke-linecap="round"/><path class="w w2" d="M118 184 A18 18 0 0 1 125 166" fill="none" stroke="#963CFF" stroke-width="2.4" stroke-linecap="round"/><path class="w w3" d="M112 186 A26 26 0 0 1 122 160" fill="none" stroke="#963CFF" stroke-width="2.4" stroke-linecap="round"/></svg>
