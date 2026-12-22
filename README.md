@@ -55,7 +55,7 @@ Tipografía: **Outfit** (Google Fonts), pesos 300 a 800.
 
 ## Antes de cada commit
 
-El título profesional (portadas, cierres y "Acerca del proyecto") está solo en `assets/js/perfil.js`; ahí se escribe la fecha de grado para que cambie a cardiólogo.
+El título profesional (portadas, cierres y "Acerca del proyecto") está solo en `assets/js/perfil.js`; cambia solo a cardiólogo desde la fecha indicada ahí.
 
 `bash scripts/version.sh` agrega `?v=<fecha>` a CSS, JS y logos para que los navegadores (sobre todo Safari en iPhone) no muestren versiones viejas.
 
