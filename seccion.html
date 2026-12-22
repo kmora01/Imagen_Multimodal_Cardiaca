@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="favicon.svg?v=202612221355" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=202612221428" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=202612221355">
+  <link rel="stylesheet" href="assets/css/styles.css?v=202612221428">
   <title>Sección · Imagen Multimodal Cardíaca</title>
 </head>
 <body>
@@ -25,19 +25,20 @@
     </section>
     <section class="on-light">
       <div class="container">
-        <div class="empty-slot" style="min-height:220px"><div><strong>En construcción</strong>Esta sección se irá llenando a medida que avancemos con los temas.</div></div>
+        <div class="topics-grid" id="sec-briefs" hidden></div>
+        <div class="empty-slot" id="sec-empty" style="min-height:220px"><div><strong>En construcción</strong>Esta sección se irá llenando a medida que avancemos con los temas.</div></div>
       </div>
     </section>
   </main>
     <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="brand" href="index.html" style="font-size:1.1rem"><img class="mark" src="assets/img/logo-oscuro.svg?v=202612221355" alt="" style="width:32px;height:32px"><span class="wm"><b>Imagen Multimodal</b> <span>Cardíaca</span></span></a>
+      <a class="brand" href="index.html" style="font-size:1.1rem"><img class="mark" src="assets/img/logo-oscuro.svg?v=202612221428" alt="" style="width:32px;height:32px"><span class="wm"><b>Imagen Multimodal</b> <span>Cardíaca</span></span></a>
       <span>Entrenamiento avanzado en imagen cardíaca · <span data-year></span></span>
     </div>
   </footer>
-  <script src="assets/js/header.js?v=202612221355"></script>
-  <script src="assets/js/temas.js?v=202612221355"></script>
-  <script src="assets/js/app.js?v=202612221355"></script>
+  <script src="assets/js/header.js?v=202612221428"></script>
+  <script src="assets/js/temas.js?v=202612221428"></script>
+  <script src="assets/js/app.js?v=202612221428"></script>
   <script>
     (function () {
       const S = {
@@ -59,6 +60,23 @@
       document.getElementById("sec-title").textContent = d[0];
       document.getElementById("sec-crumb").textContent = d[0];
       document.getElementById("sec-desc").textContent = d[1];
+      const briefs = k === "presentaciones" ? window.ECHO_BRIEFS || [] : [];
+      if (briefs.length) {
+        document.getElementById("sec-tag").textContent = "Brief Reviews";
+        document.getElementById("sec-empty").remove();
+        const g = document.getElementById("sec-briefs");
+        g.hidden = false;
+        g.innerHTML = briefs.map((b) => `
+          <a class="topic-card" href="presentaciones/${b.id}/index.html">
+            <div class="topic-cover brief-cover" style="background-image:url('${b.imagen}')"></div>
+            <div class="topic-body">
+              <span class="pill pill-ready" style="align-self:flex-start">Brief Review</span>
+              <h3>${b.titulo}</h3>
+              <p>${b.resumen}</p>
+              <div class="topic-meta"><span>${b.modalidades}</span><span>${b.diapositivas} diapositivas</span><span>${b.minutos} min</span></div>
+            </div>
+          </a>`).join("");
+      }
       if (k === "acerca") document.getElementById("sec-tag").textContent = "Imagen Multimodal Cardíaca";
     })();
   </script>
