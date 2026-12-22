@@ -62,24 +62,47 @@ window.BRIEF = (function () {
     Object.entries(bgs).forEach(([k, e]) => { e.className = "bg bg-" + k; e.style.opacity = 0; stage.appendChild(e); });
     const els = slides.map((s) => {
       const el = document.createElement("section");
-      el.className = `slide on-${s.bg === "l" ? "l" : "d"}`; el.dataset.id = s.id; el.setAttribute("aria-hidden", "true"); el.innerHTML = s.html;
+      el.className = `slide on-${s.bg === "l" ? "l" : "d"}`; if (s.bg === "ct") el.classList.add("on-ct"); el.dataset.id = s.id; el.setAttribute("aria-hidden", "true");
       stage.appendChild(el); return el;
     });
+    /* Dos formatos: horizontal (1920×1080) y vertical para celular (columna con desplazamiento).
+       En vertical se usa `tall` si existe; `vb` es el recorte [x, y, ancho, alto] de la figura. */
+    let tall = null, SW = 1920, SH = 1080;
+    function build() {
+      document.body.classList.toggle("tall", tall);
+      els.forEach((el, i) => {
+        const s = slides[i]; el.innerHTML = (tall && s.tall) || s.html; el.scrollTop = 0;
+        const a = $(".art", el); if (!tall || !a) return;
+        if (!s.vb) { a.remove(); return; }
+        a.setAttribute("viewBox", s.vb.join(" ")); a.style.aspectRatio = `${s.vb[2]} / ${s.vb[3]}`;
+      });
+    }
     let cur = -1, busy = false, queued = null, busyAt = 0, tl = null, over = null;
 
     function fit() {
       const W = viewport.clientWidth, H = viewport.clientHeight, rot = document.body.classList.contains("rotated");
-      const s = rot ? Math.min(H / 1920, W / 1080) : Math.min(W / 1920, H / 1080);
+      const want = !rot && innerWidth <= 900 && innerWidth < innerHeight, flip = want !== tall;
+      tall = want; SW = tall ? (W > 600 ? 940 : 720) : 1920; SH = tall ? Math.round((SW * H) / W) : 1080;
+      stage.style.width = SW + "px"; stage.style.height = SH + "px";
+      const s = tall ? W / SW : rot ? Math.min(H / 1920, W / 1080) : Math.min(W / 1920, H / 1080);
       stage.style.transform = rot
         ? `translate(${(W + 1080 * s) / 2}px, ${(H - 1920 * s) / 2}px) rotate(90deg) scale(${s})`
-        : `translate(${(W - 1920 * s) / 2}px, ${(H - 1080 * s) / 2}px) scale(${s})`;
+        : `translate(${(W - SW * s) / 2}px, ${(H - SH * s) / 2}px) scale(${s})`;
+      if (flip) { build(); if (cur >= 0) show(cur); }
     }
     addEventListener("resize", fit); fit();
 
     /* posición en coordenadas del lienzo, independiente de escala y rotación */
-    const rect = (el) => { let x = 0, y = 0, e = el; while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+    const rect = (el) => { let x = 0, y = 0, e = el; while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop - (e !== el ? e.scrollTop : 0); e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
     const blocks = (sl) => [...sl.children].filter((e) => !e.classList.contains("art"));
     const actors = (sl) => Object.fromEntries($$("[data-p],[data-l]", sl).map((e) => [e.dataset.p ? "p:" + e.dataset.p : "l:" + e.dataset.l, e]));
+    /* de coordenadas de la figura a coordenadas del lienzo: { s: escala, f: punto → punto } */
+    const place = (sl) => {
+      const a = $(".art", sl), i = els.indexOf(sl); if (!tall || !a) return { s: 1, f: (p) => p };
+      const [vx, vy, vw, vh] = slides[i].vb, k = stage.getBoundingClientRect(), z = k.width / SW, g = a.getBoundingClientRect();
+      const w = g.width / z, h = g.height / z, sc = Math.min(w / vw, h / vh), ox = (g.left - k.left) / z + (w - vw * sc) / 2, oy = (g.top - k.top) / z + (h - vh * sc) / 2;
+      return { s: sc, f: (p) => [ox + (p[0] - vx) * sc, oy + (p[1] - vy) * sc] };
+    };
     const extras = (sl) => { const a = $(".art", sl); return a ? [...a.children].filter((e) => !e.matches("[data-p],[data-l],defs")) : []; };
     const setBg = (n, d) => Object.entries(bgs).forEach(([k, e]) => gsap.to(e, { opacity: k === slides[n].bg ? 1 : 0, duration: d, ease: "power2.inOut" }));
 
@@ -125,12 +148,13 @@ window.BRIEF = (function () {
       if (cur < 0 || reduce) { show(n); return; }
       busy = true; busyAt = Date.now();
       const a = els[cur], b = els[n], dir = n > cur ? 1 : -1, D = 1.2, E = "power3.inOut";
-      b.classList.add("is-moving");
+      b.classList.add("is-moving"); b.scrollTop = 0;
       const pool = {}; blocks(a).forEach((e) => { if (e.dataset.m) pool[e.dataset.m] = e; });
       const pairs = [], fresh = [], used = new Set(), morphed = new Set();
       blocks(b).forEach((e) => { const o = pool[e.dataset.m]; if (o) { pairs.push([o, e]); used.add(o); morphed.add(e); } else fresh.push(e); });
       const gone = blocks(a).filter((e) => !used.has(e));
       const rects = pairs.map(([o, e]) => [rect(o), rect(e)]);
+      const QA = place(a), QB = place(b);
       cur = n; onChange(n); setBg(n, D * 0.8);
       const T = (tl = gsap.timeline({ onComplete: () => { settle(); if (queued !== null) { const q = queued; queued = null; go(q); } } }));
 
@@ -149,11 +173,12 @@ window.BRIEF = (function () {
 
       /* 2 · anatomía y flechas: la forma misma se transforma */
       const PA = actors(a), PB = actors(b);
-      over = document.createElementNS(NS, "svg"); over.setAttribute("viewBox", "0 0 1920 1080"); over.setAttribute("class", "art morphing"); stage.insertBefore(over, els[0]);
+      over = document.createElementNS(NS, "svg"); over.setAttribute("viewBox", `0 0 ${SW} ${SH}`); over.setAttribute("class", "art morphing"); if (tall) stage.appendChild(over); else stage.insertBefore(over, els[0]);
       /* giro común: `giro` (grados) dice cómo está orientada la anatomía en cada diapositiva */
       const W = (((slides[n].giro || 0) - (slides[els.indexOf(a)].giro || 0)) * Math.PI) / 180;
-      const mid = (P) => (P["p:luz"] ? center(sample(P["p:luz"]).pts) : [960, 540]), CA = W ? mid(PA) : [0, 0], CB = W ? mid(PB) : [0, 0];
+      const mid = (P) => (P["p:luz"] ? center(sample(P["p:luz"]).pts) : [960, 540]), CA = W ? QA.f(mid(PA)) : [0, 0], CB = W ? QB.f(mid(PB)) : [0, 0];
       const mover = (p, q) => { /* punto p de A hasta punto q de B, girando junto con el resto */
+        p = QA.f(p); q = QB.f(q);
         const u = [p[0] - CA[0], p[1] - CA[1]], v = turn([q[0] - CB[0], q[1] - CB[1]], -W);
         return (t) => { const z = turn([u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t], W * t); return [z[0] + CA[0] + (CB[0] - CA[0]) * t, z[1] + CA[1] + (CB[1] - CA[1]) * t]; };
       };
@@ -169,6 +194,7 @@ window.BRIEF = (function () {
         if (k[0] === "p") {
           const B = sample(eb), pa = align(sample(ea), B, W), path = pa.map((p, i) => mover(p, B.pts[i])), node = eb.cloneNode(false), end = B.closed ? "Z" : "";
           over.appendChild(node);
+          sa.strokeWidth = parseFloat(sa.strokeWidth) * QA.s + "px"; sb.strokeWidth = parseFloat(sb.strokeWidth) * QB.s + "px";
           const mix = STYLE.map((s) => [s, gsap.utils.interpolate(sa[s] === "none" ? "rgba(0,0,0,0)" : sa[s], sb[s] === "none" ? "rgba(0,0,0,0)" : sb[s])]);
           run.push((t) => {
             let d = ""; for (let i = 0; i < N; i++) { const z = path[i](t); d += (i ? "L" : "M") + r1(z[0]) + "," + r1(z[1]); }
@@ -178,7 +204,7 @@ window.BRIEF = (function () {
           const ca = coords(ea); let cb = coords(eb); const node = eb.cloneNode(false); over.appendChild(node);
           const g = turn([ca[2] - ca[0], ca[3] - ca[1]], W); if ((cb[2] - cb[0]) * g[0] + (cb[3] - cb[1]) * g[1] < 0) cb = [cb[2], cb[3], cb[0], cb[1]];
           const e1 = mover(ca.slice(0, 2), cb.slice(0, 2)), e2 = mover(ca.slice(2), cb.slice(2));
-          const col = gsap.utils.interpolate(getComputedStyle(ea).color, getComputedStyle(eb).color), wa = +ea.dataset.w, wb = +eb.dataset.w;
+          const col = gsap.utils.interpolate(getComputedStyle(ea).color, getComputedStyle(eb).color), wa = +ea.dataset.w * QA.s, wb = +eb.dataset.w * QB.s;
           run.push((t) => { node.style.color = col(t); node.innerHTML = arrowInner([...e1(t), ...e2(t)], wa + (wb - wa) * t); });
         }
         gsap.set([ea, eb], { visibility: "hidden" });
@@ -201,7 +227,7 @@ window.BRIEF = (function () {
   const UI = `
   <div id="viewport"><div id="zoomer"><div id="stage"></div></div></div>
   <div id="spot" hidden></div>
-  <button id="v-big" type="button" aria-label="Girar la diapositiva para verla en grande">⤢</button>
+  <button id="v-big" type="button" aria-label="Cambiar entre vista vertical y diapositiva horizontal" title="Vista vertical u horizontal">⤢</button>
   <div id="hud">
     <button data-a="prev" title="Anterior (←)" aria-label="Anterior">‹</button>
     <span class="pos"></span>
@@ -223,17 +249,17 @@ window.BRIEF = (function () {
     <div class="pr-body" id="pr-body"></div>
     <div class="pr-next"><small>Siguiente</small><b id="pr-next"></b></div>
   </aside>
-  <div id="menu" hidden><h3>Diapositivas · Esc para cerrar</h3><div class="menu-grid"></div></div>`;
+  <div id="menu" hidden><h3>Diapositivas</h3><button id="menu-x" type="button" aria-label="Cerrar el índice">✕</button><div class="menu-grid"></div></div>`;
 
   function start({ id, slides, exit }) {
     document.body.insertAdjacentHTML("afterbegin", UI);
     const body = document.body, hud = $("#hud"), total = slides[slides.length - 1].n;
     const frames = (n) => slides.filter((s) => s.n === n);
-    const label = (i) => { const s = slides[i], f = frames(s.n), k = f.indexOf(s) + 1; return `<b>${s.n}</b> / ${total}${f.length > 1 ? ` <em>· paso ${k} de ${f.length}</em>` : ""}`; };
+    const label = (i) => { const s = slides[i], f = frames(s.n), k = f.indexOf(s) + 1; return `<b>${s.n}</b> / ${total}${f.length > 1 ? ` <em class="lg">· paso ${k} de ${f.length}</em><em class="sm"> · ${k} de ${f.length}</em>` : ""}`; };
     let acc = 0; const plan = slides.map((s) => { const r = acc; acc += s.t || 0.5; return r; });
 
     const deck = createDeck({ stage: $("#stage"), viewport: $("#viewport"), slides, onChange: (i) => {
-      $(".pos", hud).innerHTML = label(i) + ` · ${slides[i].title}`;
+      $(".pos", hud).innerHTML = label(i) + `<span class="ttl"> · ${slides[i].title}</span>`;
       $("#track i").style.width = ((i + 1) / slides.length) * 100 + "%";
       history.replaceState(null, "", "#" + (i + 1)); paint(i);
     } });
@@ -241,6 +267,7 @@ window.BRIEF = (function () {
     /* índice */
     const menu = $("#menu"), grid = $(".menu-grid");
     grid.innerHTML = slides.map((s, i) => `<button data-i="${i}"><small>Diapositiva ${s.n}</small>${s.title}</button>`).join("");
+    $("#menu-x").onclick = () => toggleMenu(false);
     grid.onclick = (e) => { const b = e.target.closest("button"); if (b) { toggleMenu(false); deck.go(+b.dataset.i); } };
     const toggleMenu = (v) => { menu.hidden = v === undefined ? !menu.hidden : !v; $$("button", grid).forEach((b) => b.classList.toggle("cur", +b.dataset.i === deck.cur)); };
 
@@ -307,13 +334,14 @@ window.BRIEF = (function () {
       else if (l === "s" && body.classList.contains("presenter")) auto();
     });
     $("#viewport").addEventListener("click", (e) => { if (e.target.closest("a") || swiped) return; const w = $("#viewport").clientWidth; deck.go(deck.target + (e.clientX > w / 3 ? 1 : -1)); });
-    let tx = null, ty = null, swiped = false;
+    let tx = null, tx0 = 0, ty = null, swiped = false;
     const vp = $("#viewport");
-    vp.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; swiped = false; }, { passive: true });
+    vp.addEventListener("touchstart", (e) => { tx = tx0 = e.touches[0].clientX; ty = e.touches[0].clientY; swiped = false; }, { passive: true });
     vp.addEventListener("touchend", (e) => {
       if (tx === null) return; const rot = body.classList.contains("rotated");
       const d = rot ? ty - e.changedTouches[0].clientY : tx - e.changedTouches[0].clientX; tx = null;
-      if (Math.abs(d) > 50) { swiped = true; setTimeout(() => (swiped = false), 400); deck.go(deck.target + (d > 0 ? 1 : -1)); }
+      const o = rot ? tx0 - e.changedTouches[0].clientX : ty - e.changedTouches[0].clientY;
+      if (Math.abs(d) > 50 && Math.abs(d) > Math.abs(o) * 1.3) { swiped = true; setTimeout(() => (swiped = false), 400); deck.go(deck.target + (d > 0 ? 1 : -1)); }
     });
 
     /* barra de cristal: aparece con el mouse en la franja inferior, con un toque o con el teclado sobre ella */

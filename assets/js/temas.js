@@ -45,10 +45,10 @@ window.ECHO_BRIEFS = [
   {
     id: "medicion-aorta",
     titulo: "Medición de la aorta",
-    resumen: "Umbrales de intervención, cómo medir por eco, angio-TC y resonancia, y la evidencia de cada línea de medida.",
+    resumen: "Umbrales de intervención, insuficiencia aórtica, cómo medir por eco, angio-TC y resonancia, y la evidencia de cada línea de medida.",
     modalidades: "Eco · TC · RM",
     diapositivas: 8,
-    minutos: 18,
+    minutos: 19,
     imagen: "assets/img/brief-medicion-aorta.jpg"
   }
 ];
