@@ -4,6 +4,29 @@
   const pad = (n) => String(n).padStart(2, "0");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  /* Logo interactivo: se inclina y sigue el puntero (o el toque) */
+  const heroLogo = document.getElementById("hero-logo");
+  if (heroLogo && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const set = (x, y) => {
+      heroLogo.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+      heroLogo.style.setProperty("--rx", (-y * 14).toFixed(2) + "deg");
+      heroLogo.style.setProperty("--tx", (x * 14).toFixed(1) + "px");
+      heroLogo.style.setProperty("--ty", (y * 14).toFixed(1) + "px");
+    };
+    addEventListener("pointermove", (e) => {
+      const r = heroLogo.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 1.2)));
+      const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 1.2)));
+      set(x, y);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => set(0, 0));
+    /* Tocar el logo lo hace latir de nuevo (vuelve a cargar la animación) */
+    heroLogo.addEventListener("click", () => {
+      const img = heroLogo.querySelector("img");
+      const src = img.src; img.src = ""; img.src = src;
+    });
+  }
+
   /* Año en el pie */
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
