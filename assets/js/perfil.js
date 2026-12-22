@@ -8,6 +8,6 @@
   const graduado = hoy >= CARDIOLOGO_DESDE;
   window.PERFIL = {
     nombre: "Dr. Kevin Mora",
-    titulo: graduado ? "Cardiólogo" : "Fellow de Cardiología ICESI FVL",
+    titulo: graduado ? "MD Internista · Cardiólogo" : "MD Internista · Fellow de Cardiología ICESI FVL",
   };
 })();
