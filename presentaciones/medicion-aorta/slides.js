@@ -197,7 +197,7 @@
         key("b1", 196, 218, 1, "Dónde", "Eje largo paraesternal, <b>perpendicular al flujo</b>. El eje corto subestima la raíz.") +
         key("b2", 434, 218, 2, "Cuándo", "En <b>telediástole</b>. En sístole la aorta se expande unos 2 mm.") +
         key("b4", 672, 278, 3, "Por qué así", "Es la convención que mejor coincide con el diámetro interno: diferencia de <b>0,6 ± 2,6 mm</b> con TC y <b>0,4 ± 3,5 mm</b> con RM.") +
-        ref("Esquema redibujado de: " + src("aha") + " (adaptado de Borger 2018)<br>" + src("esc", "rod")),
+        ref("Esquema redibujado de la figura 12 de: " + src("aha") + " (adaptada de Borger 2018)<br>" + src("esc", "rod")),
       notes: ["En ecocardiografía medimos de borde líder a borde líder: desde el borde externo de la pared anterior hasta el borde interno de la pared posterior.", "Tres sitios: senos de Valsalva, unión sinotubular y ascendente media. Siempre en telediástole y perpendicular al eje del vaso.", "¿Por qué no de borde interno a interno? Porque subestima frente a TC y RM. El borde líder casi iguala el diámetro interno de la tomografía.", "» Avanza: la raíz del eco se transforma en la aorta completa."] });
 
     const Q = xf(0.755, 82, -402), b = (k, q) => arrow(k, T4(Q, q), "#7B2FF7", 6);
@@ -209,7 +209,7 @@
         key("b1", 196, 218, 1, "Dónde", "Siete niveles fijos, con <b>doble oblicuo</b>: el plano se alinea perpendicular al eje de la aorta.") +
         key("b2", 434, 218, 2, "Cuándo", "En <b>telediástole</b>, con sincronización al ECG. Misma técnica en cada control.") +
         key("b4", 672, 278, 3, "Excepciones", "Si la pared está enferma (trombo, hematoma, aortitis, disección), informar también <b>externo a externo</b>. En la raíz: máximo <b>seno a seno</b>.") +
-        ref("Esquema redibujado de: " + src("aha") + " (adaptado de Borger 2018)<br>" + src("esc")),
+        ref("Esquema redibujado de la figura 12 de: " + src("aha") + " (adaptada de Borger 2018)<br>" + src("esc")),
       notes: ["En tomografía y resonancia la regla cambia: de borde interno a borde interno, también en telediástole.", "Lo que no se negocia es el doble oblicuo. Medir en el axial puro corta la aorta en diagonal y la agranda.", "Son siete niveles. Si la pared está enferma se agrega la medida externa.", "» Avanza: ahora entramos al plano de los senos, que es donde está la discusión."] });
   }
 
@@ -241,7 +241,7 @@
         key("b1", 192, 236, `${tag("S-C · alternativa", "#8AD8FF")}<p style="margin-top:16px">Del fondo de un seno, por el centro, a la <b>comisura opuesta</b>. También son tres medidas.</p>`) +
         key("b2", 448, 250, `<h3>En el mismo paciente</h3><div class="row2" style="margin-top:12px"><div><div class="big" style="font-size:72px;color:#FF9DBE">56,1 <small>mm</small></div><p>seno a seno</p></div><div><div class="big" style="font-size:72px;color:#8AD8FF">51,1 <small>mm</small></div><p>seno a comisura</p></div></div>`) +
         key("b4", 718, 224, `<h3>5 mm que cambian la conducta</h3><p>Con una línea supera los 55 mm. Con la otra, no. <b>Nunca comparar controles hechos con líneas distintas.</b></p>`) +
-        ref("Valores del ejemplo: tomografía de la imagen de referencia aportada para esta revisión · Esquema redibujado<br>" + src("aha", "ele")),
+        ref("Tomografía del ejemplo: figura 13 de " + src("aha") + " (esquema redibujado)<br>" + src("ele")),
       notes: ["Seno a comisura pasa por el centro y termina en la comisura opuesta, que es el punto más hundido del contorno. Por eso siempre es más corta.", "En esta tomografía el mismo paciente mide 56,1 de seno a seno y 51,1 de seno a comisura. Con una medida llega al umbral de 55; con la otra, no.", "No está mal medir así, pero hay que decirlo y no mezclarla con la otra en el seguimiento."] });
 
     const cc = (k, a, b) => arrow(k, T4(T, [...com(a), ...com(b)]), mm.c, 8);
@@ -294,11 +294,11 @@
         `<table class="tb" data-m="tb" style="${at(110, 186, 1700)}"><thead><tr><th style="width:330px">Línea en los senos</th><th style="width:370px">Tamaño</th><th style="width:270px">Correlación con eco¹</th><th style="width:310px">Acuerdo entre observadores</th><th>Qué dicen las guías</th></tr></thead><tbody>` +
         row("#C2004A", "", ["Seno a seno<br>máxima", "<b>Referencia</b><small>La mayor de todas</small>", "<b>0,93</b>", "<b>CCI 0,99</b><small>Intraobservador 1,00¹</small>", "ACC/AHA 2022: registrar la máxima seno a seno (clase 1)"]) +
         row("#7B2FF7", "", ["Seno a seno<br>media", "<b>−3,6 mm</b><small>frente a la máxima, por RM</small>", "<b>0,76</b>", "<b>CCI 0,97</b><small>Intraobservador 0,99¹</small>", "ESC 2024: seno a seno es la que mejor se ajusta al eco"]) +
-        row("#0A5BB5", "", ["Seno a comisura", "<b>−1,3 a −2,6 mm</b><small>frente a seno a seno, por TC y RM</small>", "<b>0,70</b>", "<b>CCI 0,96–0,99</b><small>Todas las líneas en eje corto, por TC</small>", "Aceptada si se usa siempre la misma en cada control"]) +
+        row("#0A5BB5", "", ["Seno a comisura", "<b>−1,3 a −2,6 mm</b><small>frente a seno a seno, por TC y RM</small>", "<b>0,70</b>", "<b>CCI 0,96–0,99</b><small>Todas las líneas en eje corto, por TC</small>", "ACC/AHA 2022: válida, pero siempre la misma línea"]) +
         row("#8D739A", "", ["Comisura a comisura", `<b>≈ −${100 - CC_PCT} %</b><small>Estimación geométrica</small>`, "<b>Sin datos</b>", "<b>Sin datos</b>", "No figura como medida de la raíz"]) + `</tbody></table>` +
         box("card", "b1", [110, 750, 840, 170], `<h3>A favor de seno a seno</h3><p>En Marfan coincidió con el eco (0 a 1,1 mm). Seno a comisura midió <b>2,9 a 3,7 mm menos</b>.</p>`) +
         box("card", "b2", [970, 750, 840, 170], `<h3>A favor de seno a comisura</h3><p>En 120 sanos por RM se ajustó mejor a <b>edad y superficie corporal</b>. Tiene valores normales propios.</p>`) +
-        ref("¹ " + src("her") + " · " + src("zel", "leo") + "<br>" + src("bur", "ams", "rod")),
+        ref("¹ " + src("her") + " · " + src("zel", "leo") + "<br>" + src("bur", "ams", "rod") + "<br>Guías: Circulation 2022;146:e334-e482 · Eur Heart J 2024;45:3538-3700"),
       notes: ["La línea más reproducible es la seno a seno máxima: coeficiente de 0,99 entre observadores y la mejor correlación con el eco. Ese dato viene de un resumen de congreso de 2025, con 103 pacientes.", "Seno a comisura también es reproducible. La diferencia no está en la precisión sino en que mide menos.", "Y tiene un punto a favor: Burman encontró que se relaciona mejor con la edad y la superficie corporal en sanos."] });
 
     const T = (p) => [f1(1610 + p[0] * 52), f1(352 + p[1] * 52)];
