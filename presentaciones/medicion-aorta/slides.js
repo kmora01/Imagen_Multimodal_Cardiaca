@@ -64,7 +64,7 @@
   const trebol = (T, u, c, s) => lumen(treLumen(T, u), c) + wall("a", wallTre(150, T, u), c, s) + wall("b", wallTre(30, T, u), c, s) + wall("c", wallTre(-90, T, u), c, s);
   const anillo = (x, y, r, c, s) => lumen(circ(x, y, r), c) + wall("a", `M${x},${y + r} A${r},${r} 0 0 1 ${x},${y - r}`, c, s) + wall("b", `M${x},${y - r} A${r},${r} 0 0 1 ${x},${y + r}`, c, s);
   const cierre = (T, col) => [30, 150, 270].map((a) => { const p = T([0, 0]), q = T(com(a)); return `<line x1="${p[0]}" y1="${p[1]}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="${col}" stroke-width="3" stroke-dasharray="9 8"/>`; }).join("");
-  const DR = `<div class="cv-d" data-m="dr" style="${at(110, 838)}">Dr. Kevin Mora<small>MD Internista · Cardiólogo</small></div>`;
+  const DR = `<div class="cv-d" data-m="dr" style="${at(110, 838)}">${PERFIL.nombre}<small>${PERFIL.titulo}</small></div>`;
 
   /* ---------- Fuentes ---------- */
   const F = {
