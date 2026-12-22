@@ -34,6 +34,8 @@ Navegación en las presentaciones: ← → o clic para avanzar, `F` pantalla com
 3. Los bloques con el mismo `data-m`, y los trazos con el mismo `data-p`, se transforman de una diapositiva a la siguiente.
 4. Cada diapositiva de contenido lleva su fuente abajo y al centro con `ref()`.
 
+En celular vertical el motor arma una columna con desplazamiento: `vb` es el recorte de la figura y `tall` un HTML alterno para esa vista.
+
 Teclas: ← → avanzar, `N` presentador con teleprompter, `Z` lupa, `L` foco, `M` índice, `F` pantalla completa.
 
 ## Paleta

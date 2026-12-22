@@ -69,6 +69,7 @@
   /* ---------- Fuentes ---------- */
   const F = {
     esc: "Mazzolai L, et al. Guías ESC 2024. Eur Heart J 2024;45:3538-3700",
+    vhd: "Praz F, et al. Guías ESC/EACTS 2025. Eur Heart J 2025;46:4635-4736",
     aha: "Isselbacher EM, et al. Guía ACC/AHA 2022. Circulation 2022;146:e334-e482",
     pape: "Pape LA, et al. (IRAD). Circulation 2007;116:1120-7",
     paru: "Paruchuri V, et al. Cardiology 2015;131:265-72",
@@ -95,7 +96,7 @@
   {
     const T = xf(0.86, 700, -585);
     const m = (k, c) => arrow(k, T4(T, c), "#D7FF2E", 7);
-    S.push({ id: "portada", n: 1, bg: "d", t: 0.5, title: "Portada",
+    S.push({ id: "portada", vb: [960, 60, 660, 900], n: 1, bg: "d", t: 0.5, title: "Portada",
       html: art(aorta(T, TH.d, 1.15) + m("m1", [394, 1648, 672, 1516]) + m("m2", [380, 1518, 578, 1424]) + m("m3", [334, 1268, 551, 1297])) +
         `<img class="logo" data-m="logo" src="${LOGO}" alt="" style="${at(110, 84)}">` +
         box("cv-k", "kick", [110, 236], "BRIEF REVIEW") +
@@ -136,7 +137,18 @@
       V(Rz, 480, 590) + L(`M${Rz},636 V690`) + L(`M${Rz},690 H1052 V838`) + A(1052, 846) + V(Rz, 690, 846) +
       V(C[2], 646, 846) + L(`M${C[2] - 95},618 H742 V650`) + A(742, 658) + L(`M742,744 V790 H862 V838`) + A(862, 846) + L("M690,744 V984 H792") + A(800, 984, "r") +
       L("M1000,948 V958") + L(`M${C[3]},948 V984 H1398`) + A(1390, 984, "l");
-    S.push({ id: "algoritmo", n: 2, bg: "l", t: 1.5, title: "Algoritmo ESC 2024 completo",
+    const ruta = (i, tit, pasos) => `<div class="path" data-m="b${i}"><b>${tit}</b><ol>${pasos.map((x) => `<li>${x}</li>`).join("")}</ol></div>`;
+    const go = (cls, x) => `<span class="go ${cls}">${x}</span>`;
+    const algTall = head("Umbrales de intervención", "El algoritmo completo, paso a paso") +
+      `<div class="nd top" style="padding:14px 22px;font-size:27px">Raíz o ascendente dilatada, válvula tricúspide o bicúspide, función valvular normal</div>` +
+      ruta(0, "40–44 mm", ["TC o RM basal y ETT en 1 año", "Si crece &lt; 3 mm/año" + go("f", "ETT cada 2–3 años"), "Si crece ≥ 3 mm/año" + go("f", "Pasa al grupo de 45–49 mm")]) +
+      ruta(1, "45–49 mm", ["Confirmar con TC o RM", "Seguimiento" + go("f", "ETT anual, o cada 6 meses si crece ≥ 3 mm/año")]) +
+      ruta(2, "50–52 mm", ["Confirmar con TC o RM", "Raíz con válvula bicúspide" + go("c1", "Cirugía, clase I"), "Raíz con válvula tricúspide" + go("b2", "Clase IIb si el riesgo operatorio es bajo"), "Ascendente con rasgos de alto riesgo" + go("b2", "Clase IIb si el riesgo operatorio es bajo"), "Ascendente sin esos rasgos: TC o RM a los 6 meses" + go("b2", "Si crece ≥ 3 mm/año, clase IIb") + go("f", "Si crece menos, imagen cada 6 meses")]) +
+      ruta(3, "53–54 mm", ["Confirmar con TC o RM", "Ascendente" + go("a2", "Clase IIa si el riesgo operatorio es bajo"), "Raíz" + go("f", "Igual que en 50–52 mm")]) +
+      ruta(4, "≥ 55 mm", ["Confirmar con TC o RM", "Raíz o ascendente" + go("c1", "Cirugía, clase I")]) +
+      box("take", "take", [0, 0], "Si no se opera entre 50 y 54 mm: nueva imagen cada <b>6 meses</b>.") +
+      ref("Redibujado de: " + src("esc") + ". ETT: ecocardiograma transtorácico.");
+    S.push({ id: "algoritmo", tall: algTall, n: 2, bg: "l", t: 1.5, title: "Algoritmo ESC 2024 completo",
       html: art(anillo(1756, 98, 44, c, 0.55) + arrow("m1", [1712, 98, 1800, 98], "#C2004A", 4.5) + `<g>${edges}</g>`) +
         head("Umbrales de intervención", "El algoritmo completo, paso a paso") +
         nd("top", "", 960, 172, 1160, 46, "Raíz o ascendente dilatada · válvula tricúspide (VAT) o bicúspide (VAB) · función valvular normal") +
@@ -156,32 +168,52 @@
         ref("Redibujado de: " + src("esc") + ". ETT: ecocardiograma transtorácico."),
       notes: ["» Puedes usar la lupa (Z) para recorrer cada rama.", "Todas las ramas pasan por el mismo punto: confirmar con tomografía o resonancia antes de decidir.", "Entre 50 y 52, la raíz con válvula bicúspide es clase I. La raíz con válvula tricúspide y la ascendente con rasgos de alto riesgo son IIb si el riesgo operatorio es bajo.", "Entre 53 y 54 la ascendente sube a IIa."] });
 
-    /* aorta abdominal */
-    const px = (mm) => 345 + (mm - 22) * 38.5, ys = { M: 500, H: 680 };
-    const pill = (m, a, b, y, s, cl) => box("oc " + cl, m, [px(a) + 5, y, px(b) - px(a) - 10, 124], s);
-    S.push({ id: "aaa", n: 2, bg: "l", t: 0.75, title: "Umbrales en aorta abdominal",
-      html: art(anillo(1716, 140, 74, c, 0.8) + arrow("m1", [1716, 66, 1716, 214], "#C2004A", 6) +
-        `<g><path d="M${px(22)},400 H${px(59.5)} l28,28 l-28,28 H${px(22)} Z" fill="#7B2FF7"/>${[25, 30, 35, 40, 45, 50, 55].map((v) => `<circle cx="${px(v)}" cy="428" r="36" fill="#fff" stroke="#7B2FF7" stroke-width="5"/>${t(px(v), 438, v)}`).join("")}${[30, 40, 50, 55].map((v) => `<path class="ed" stroke-dasharray="8 8" d="M${px(v)},468 V830"/>`).join("")}</g>` +
-        t(110, 438, "Diámetro (mm)", "start") + t(110, 572, "Mujeres", "start") + t(110, 752, "Hombres", "start")) +
-        head("Umbrales de intervención", "En la aorta abdominal, el umbral cambia con el <em>sexo</em>") +
-        `<p class="cv-s" data-m="sub" style="${at(110, 190, 1400)}color:var(--mut)">Vigilancia del aneurisma de aorta abdominal y punto de intervención</p>` +
-        pill("b0", 22, 30, ys.M, "Cada<br><b>4 años</b>", "f") + pill("b1", 30, 40, ys.M, "Cada<br><b>3 años</b>", "f") + pill("b2", 40, 45, ys.M, "Cada<br><b>12 meses</b>", "f") + pill("b3", 45, 50, ys.M, "Cada<br><b>6 meses</b>", "a2") + pill("b4", 50, 60, ys.M, "Considerar intervención<br><b>≥ 50 mm · clase I</b>", "c1") +
-        pill("", 22, 30, ys.H, "Cada<br><b>4 años</b>", "f") + pill("", 30, 40, ys.H, "Cada<br><b>3 años</b>", "f") + pill("", 40, 50, ys.H, "Cada<br><b>12 meses</b>", "f") + pill("", 50, 55, ys.H, "Cada<br><b>6 meses</b>", "a2") + pill("", 55, 60, ys.H, "Intervenir<br><b>≥ 55 · I</b>", "c1") +
-        box("take", "take", [110, 868, 1700], "Un mismo diámetro de 52 mm significa <b>control</b> en un hombre e <b>intervención</b> en una mujer.") +
-        ref("Redibujado de: " + src("esc")),
-      notes: ["La misma figura de la guía incluye la aorta abdominal. En mujeres se considera intervenir desde 50 milímetros y en hombres desde 55.", "Ahora, ¿de dónde salen estos números?"] });
+    /* insuficiencia aórtica: figura 5 de la guía de valvulopatías */
+    const tejido = "¿Buen tejido, equipo experto<br>y paciente joven?";
+    const Nn = (x, y) => nd("no", "", x, y - 21, 42, 42, "No"), Ss = (x, y) => nd("yes", "", x, y - 21, 42, 42, "Sí");
+    const iaEdges =
+      V(960, 214, 238) + L("M720,262 H400 V312") + A(400, 320) + L("M1200,262 H1580 V312") + A(1580, 320) +
+      V(400, 368, 412) + L("M310,344 H150 V902") + A(150, 910) + L("M525,436 H682") + A(690, 436, "r") + V(400, 460, 508) +
+      L("M575,550 H712") + A(720, 550, "r") + V(400, 592, 640) + V(400, 724, 772) + L("M225,682 H150") + L("M535,806 H668") + A(676, 806, "r") +
+      V(840, 460, 516) + V(840, 584, 764) + L("M770,848 V902") + A(770, 910) + L("M920,848 V880 H990 V902") + A(990, 910) + L("M990,436 H1190 V902") + A(1190, 910) +
+      L("M1475,344 H1350 V470") + A(1350, 478) + V(1640, 368, 478) + L("M1560,562 V672") + A(1560, 680) + L("M1720,562 V672") + A(1720, 680);
+    const iaHead = head("Umbrales de intervención", "¿Cuándo operar la <em>insuficiencia aórtica</em>?");
+    const iaRef = ref("Redibujado de la figura 5 de: " + src("vhd") + "<br>IA: insuficiencia aórtica · DTSVI y VTSVI: diámetro y volumen telesistólicos del VI (i: indexados) · FEVI: fracción de eyección");
+    const nota45 = "Considerar reemplazar también la raíz o la ascendente desde <b>45 mm</b>, si el riesgo quirúrgico es bajo.";
+    S.push({ id: "insuficiencia", n: 2, bg: "l", t: 1.5, title: "Algoritmo de insuficiencia aórtica 2025",
+      html: art(anillo(1756, 98, 44, c, 0.55) + arrow("m1", [1712, 98, 1800, 98], "#C2004A", 4.5) + `<g>${iaEdges}</g>`) + iaHead +
+        nd("top", "", 960, 168, 560, 46, "Paciente con insuficiencia aórtica (IA)") + nd("", "", 960, 238, 480, 48, "¿Dilatación significativa de la raíz?") + Nn(560, 262) + Ss(1390, 262) +
+        nd("", "b0", 400, 320, 180, 48, "¿IA grave?") + Nn(230, 344) + Ss(400, 390) +
+        nd("", "b1", 400, 412, 250, 48, "¿Síntomas?") + Ss(606, 436) + Nn(400, 484) +
+        nd("", "b2", 400, 508, 350, 84, "FEVI ≤ 50 %, DTSVI &gt; 50 mm<br>o DTSVIi &gt; 25 mm/m²") + Ss(640, 550) + Nn(400, 616) +
+        nd("", "b3", 400, 640, 350, 84, "FEVI ≤ 55 %, DTSVIi &gt; 22 mm/m²<br>o VTSVIi &gt; 45 mL/m²") + Nn(188, 682) + Ss(400, 748) +
+        box("oc b2", "", [265, 772, 270, 68], "Cirugía valvular<br><b>Clase IIb</b>") +
+        nd("", "", 840, 412, 300, 48, "¿Candidato a cirugía?") + Ss(840, 487) + Nn(1095, 436) + box("oc c1", "", [720, 516, 240, 68], "Cirugía valvular<br><b>Clase I</b>") +
+        nd("", "", 840, 764, 328, 84, tejido) + Nn(770, 876) + Ss(955, 880) +
+        box("oc f", "", [70, 910, 180, 70], "Seguimiento") + box("oc f", "", [670, 910, 200, 70], "Reemplazo<br>valvular") + box("oc a2", "", [890, 910, 200, 70], "Reparación<br><b>Clase IIa</b>") + box("oc b2", "", [1110, 910, 160, 70], "TAVI<br><b>Clase IIb</b>") +
+        nd("", "", 1580, 320, 210, 48, "¿IA significativa?") + Nn(1350, 412) + Ss(1640, 412) +
+        nd("", "b4", 1640, 478, 330, 84, tejido) + Nn(1560, 620) + Ss(1720, 620) +
+        box("oc f", "", [1235, 478, 220, 84], "Reemplazo de raíz con preservación valvular") + box("oc f", "", [1455, 680, 175, 100], "Cirugía de Bentall") + box("oc f", "", [1645, 680, 175, 100], "Preservación y reparación valvular") +
+        box("card", "x0", [1310, 798, 500, 192], `<h3 style="font-size:27px">Si ya se opera la válvula</h3><p style="font-size:24px;line-height:1.28">${nota45}</p>`) + iaRef,
+      tall: iaHead +
+        ruta(0, "Raíz con dilatación significativa", ["IA no significativa" + go("f", "Reemplazo de raíz con preservación valvular"), "IA significativa, buen tejido, equipo experto y paciente joven" + go("f", "Preservación de la raíz y reparación valvular"), "IA significativa sin esas condiciones" + go("f", "Cirugía de Bentall")]) +
+        ruta(1, "IA grave con síntomas", ["Candidato a cirugía" + go("c1", "Cirugía valvular, clase I"), "No es candidato a cirugía" + go("b2", "TAVI, clase IIb")]) +
+        ruta(2, "IA grave sin síntomas", ["FEVI ≤ 50 %, DTSVI &gt; 50 mm o DTSVIi &gt; 25 mm/m²" + go("c1", "Cirugía valvular, clase I"), "FEVI ≤ 55 %, DTSVIi &gt; 22 mm/m² o VTSVIi &gt; 45 mL/m²" + go("b2", "Cirugía valvular, clase IIb"), "Ninguno de los anteriores" + go("f", "Seguimiento")]) +
+        ruta(3, "Al operar la válvula", ["Buen tejido, equipo experto y paciente joven" + go("a2", "Reparación valvular, clase IIa"), "Sin esas condiciones" + go("f", "Reemplazo valvular quirúrgico"), nota45]) +
+        ruta(4, "IA no grave, raíz sin dilatación", ["Seguimiento"]) + iaRef,
+      notes: ["En insuficiencia aórtica, la guía europea de valvulopatías de 2025 empieza por la misma pregunta que nos ocupa hoy: ¿la raíz está dilatada?", "» Señala la rama derecha.", "Si lo está, se decide por la aorta. Con buen tejido, equipo experto y paciente joven se preserva la válvula; si no, cirugía de Bentall.", "Si no está dilatada, importa si la insuficiencia es grave y si hay síntomas. Con síntomas y candidato a cirugía, clase I. Si no es candidato, TAVI es IIb.", "Sin síntomas decide el ventrículo: fracción de eyección de 50 o menos, diámetro telesistólico mayor de 50, o mayor de 25 indexado, clase I.", "Lo nuevo es el escalón siguiente: 55 por ciento, 22 milímetros o 45 mililitros por metro cuadrado. Con bajo riesgo se puede considerar cirugía, IIb.", "Y un dato para nosotros: si ya se va a operar la válvula, la aorta se considera desde 45 milímetros. Todo depende de medir bien.", "Ahora, ¿de dónde salen los umbrales de la aorta?"] });
   }
 
   /* ========== 3 · Evidencia de los umbrales ========== */
   {
     const g = Math.log10(346.8) + 1.5, lw = (v) => Math.max(3, Math.round((100 * (Math.log10(v) + 1.5)) / g));
     S.push({ id: "evidencia-umbrales", n: 3, bg: "d", t: 1.75, title: "Evidencia de los umbrales",
-      html: head("Evidencia de los umbrales", "El riesgo sube con el diámetro, pero <em>55 mm no es un piso seguro</em>") +
+      html: head("Evidencia de los umbrales", "La disección también ocurre <em>por debajo de 55 mm</em>") +
         box("card", "b1", [110, 200, 540, 520], `<h3>Disección tipo A en IRAD</h3><p class="src">591 pacientes</p><div class="big" style="margin-top:22px">${num(59)} <small>%</small></div><p>se disecó con <b>menos de 55 mm</b></p><div class="big" style="margin-top:26px;color:var(--a2)">${num(40)} <small>%</small></div><p>se disecó con <b>menos de 50 mm</b></p><p class="src" style="margin-top:20px">Diámetro medido después de disecarse.</p>`) +
-        box("card", "b2", [675, 200, 570, 520], `<h3>¿Entonces 55 es muy alto?</h3><p class="src">Riesgo relativo de disección por tamaño, frente a la población general (3.573 personas). Escala logarítmica</p><div class="bars" style="margin-top:26px;gap:20px">${[["&lt; 35 mm", 0.055, "0,055"], ["35–39", 2.5, "2,5"], ["40–44", 4.9, "4,9"], ["≥ 45 mm", 346.8, "346,8"]].map((r, i) => `<div><span>${r[0]}</span>${bar(lw(r[1]), i === 3 ? "var(--bad)" : "")}<b>${r[2]}</b></div>`).join("")}</div><p style="margin-top:22px">Hay muchas disecciones pequeñas porque hay <b>muchas más aortas pequeñas</b>.</p>`) +
-        box("card", "b4", [1270, 200, 540, 520], `<h3>La raíz avisa antes</h3><p class="src">1.162 pacientes; disección, ruptura o muerte aórtica</p><div class="row2" style="margin-top:22px"><div><div class="big" style="font-size:78px">${num(50)}</div><p>mm · punto de quiebre en la <b>raíz</b></p></div><div><div class="big" style="font-size:78px;color:var(--a2)">${num(52.5, 1)}</div><p>mm · en la <b>ascendente</b> media</p></div></div><p style="margin:24px 0 0">Riesgo estimado con 50 mm:</p><div class="bars" style="--c1:140px;--c3:80px"><div><span>Raíz</span>${bar(100)}<b>≈ 12 %</b></div><div><span>Ascendente</span>${bar(50, "var(--a2)")}<b>≈ 6 %</b></div></div>`) +
+        box("card", "b2", [675, 200, 570, 520], `<h3>Riesgo según el diámetro</h3><p class="src">Riesgo relativo de disección por tamaño, frente a la población general (3.573 personas). Escala logarítmica</p><div class="bars" style="margin-top:26px;gap:20px">${[["&lt; 35 mm", 0.055, "0,055"], ["35–39", 2.5, "2,5"], ["40–44", 4.9, "4,9"], ["≥ 45 mm", 346.8, "346,8"]].map((r, i) => `<div><span>${r[0]}</span>${bar(lw(r[1]), i === 3 ? "var(--bad)" : "")}<b>${r[2]}</b></div>`).join("")}</div><p style="margin-top:22px">Hay muchas disecciones pequeñas porque hay <b>muchas más aortas pequeñas</b>.</p>`) +
+        box("card", "b4", [1270, 200, 540, 520], `<h3>La raíz tiene mayor riesgo</h3><p class="src">1.162 pacientes; disección, ruptura o muerte aórtica</p><div class="row2" style="margin-top:22px"><div><div class="big" style="font-size:78px">${num(50)}</div><p>mm · punto de quiebre en la <b>raíz</b></p></div><div><div class="big" style="font-size:78px;color:var(--a2)">${num(52.5, 1)}</div><p>mm · en la <b>ascendente</b> media</p></div></div><p style="margin:24px 0 0">Riesgo estimado con 50 mm:</p><div class="bars" style="--c1:158px;--c3:80px"><div><span>Raíz</span>${bar(100)}<b>≈ 12 %</b></div><div><span>Ascendente</span>${bar(50, "var(--a2)")}<b>≈ 6 %</b></div></div>`) +
         box("card", "b0", [110, 742, 1700, 106], `<p style="margin-top:-8px;text-align:center;font-size:25px;line-height:1.3"><b>ACC/AHA 2022, aneurisma esporádico</b><br>≥ 55 mm: clase 1 · ≥ 50 mm con equipo experto: clase 2a · crece ≥ 3 mm/año por 2 años o ≥ 5 mm en 1 año: clase 1</p>`) +
-        box("take", "take", [110, 868, 1700], "Decidir entre 50 y 55 mm exige una medida con error <b>menor que el escalón</b> que se está juzgando.") +
+        box("take", "take", [110, 868, 1700], "Decidir entre 50 y 55 mm exige una medida con error <b>menor que la diferencia</b> entre umbrales.") +
         ref(src("pape", "paru") + "<br>" + src("kalo", "aha")),
       notes: ["IRAD mostró que casi seis de cada diez disecciones tipo A ocurren por debajo de 55 milímetros. Ojo: el diámetro se midió después de la disección, y la aorta crece al disecarse.", "La paradoja se explica con el denominador. Casi todo el mundo tiene la aorta pequeña. Cuando se corrige por la población, el riesgo relativo desde 45 milímetros se dispara.", "Y la raíz es más maligna que la ascendente: su curva de riesgo quiebra en 50 y la ascendente en 52,5. Por eso la guía separa los dos fenotipos.", "Guarden este dato: en ese estudio la raíz se midió de seno a comisura. Vamos a volver a él."] });
   }
@@ -190,26 +222,26 @@
   {
     const c = TH.l, T = xf(1.72, 10, 5), a = (k, q) => arrow(k, T4(T, q), "#7B2FF7", 7);
     const key = (m, y, h, n, title, p) => box("card", m, [1200, y, 610, h], `<h3><span class="num">${n}</span>${title}</h3><p>${p}</p>`);
-    S.push({ id: "medir-eco", giro: 90, n: 4, bg: "l", t: 1.25, title: "Cómo se mide por ecocardiografía",
+    S.push({ id: "medir-eco", giro: 90, vb: [80, 195, 1030, 640], n: 4, bg: "l", t: 1.25, title: "Cómo se mide por ecocardiografía",
       html: art(eco(T, c) + a("m1", [177, 149, 177, 473]) + a("m2", [290, 194, 290, 428]) + a("m3", [540, 194, 540, 428]) +
         t(314, 236, "Raíz (senos de Valsalva)") + t(500, 800, "Unión sinotubular", "start") + t(939, 312, "Ascendente media") + t(110, 900, "Arriba, pared anterior: la medida empieza en su borde externo.", "start", "s") + t(110, 934, "Abajo, pared posterior: termina en su borde interno.", "start", "s")) +
-        head("Cómo se mide · Ecocardiografía", "Eco: de <em>borde líder a borde líder</em>") +
+        head("Cómo se mide · Ecocardiografía", "Eco: de <em>borde externo a borde interno</em>") +
         key("b1", 196, 218, 1, "Dónde", "Eje largo paraesternal, <b>perpendicular al flujo</b>. El eje corto subestima la raíz.") +
         key("b2", 434, 218, 2, "Cuándo", "En <b>telediástole</b>. En sístole la aorta se expande unos 2 mm.") +
-        key("b4", 672, 278, 3, "Por qué así", "Es la convención que mejor coincide con el diámetro interno: diferencia de <b>0,6 ± 2,6 mm</b> con TC y <b>0,4 ± 3,5 mm</b> con RM.") +
+        key("b4", 672, 278, 3, "Por qué así", "Esta convención (<i>leading edge</i>) es la que mejor coincide con el diámetro interno: diferencia de <b>0,6 ± 2,6 mm</b> con TC y <b>0,4 ± 3,5 mm</b> con RM.") +
         ref("Esquema redibujado de la figura 12 de: " + src("aha") + " (adaptada de Borger 2018)<br>" + src("esc", "rod")),
-      notes: ["En ecocardiografía medimos de borde líder a borde líder: desde el borde externo de la pared anterior hasta el borde interno de la pared posterior.", "Tres sitios: senos de Valsalva, unión sinotubular y ascendente media. Siempre en telediástole y perpendicular al eje del vaso.", "¿Por qué no de borde interno a interno? Porque subestima frente a TC y RM. El borde líder casi iguala el diámetro interno de la tomografía.", "» Avanza: la raíz del eco se transforma en la aorta completa."] });
+      notes: ["En ecocardiografía medimos de borde externo a borde interno: desde el borde externo de la pared anterior hasta el borde interno de la pared posterior. Es lo que las guías en inglés llaman leading edge to leading edge.", "Tres sitios: senos de Valsalva, unión sinotubular y ascendente media. Siempre en telediástole y perpendicular al eje del vaso.", "¿Por qué no de borde interno a interno? Porque subestima frente a TC y RM. Medir de externo a interno casi iguala el diámetro interno de la tomografía.", "» Avanza: la raíz del eco se transforma en la aorta completa."] });
 
     const Q = xf(0.755, 82, -402), b = (k, q) => arrow(k, T4(Q, q), "#7B2FF7", 6);
-    const lb = (x, y, s, an) => s.split("|").map((l, i) => t(x, y + i * 31, l, an)).join("");
-    S.push({ id: "medir-tc-rm", n: 4, bg: "l", t: 1.5, title: "Cómo se mide por angio-TC y resonancia",
-      html: art(aorta(Q, c, 0.9) + b("m1", [394, 1648, 672, 1516]) + b("m2", [380, 1518, 578, 1424]) + b("m3", [334, 1268, 551, 1297]) + b("m4", [471, 998, 606, 1180]) + b("m5", [628, 940, 666, 1152]) + b("m6", [885, 985, 765, 1175]) + b("m7", [818, 1393, 1026, 1425]) +
-        lb(352, 850, "Raíz", "end") + lb(336, 730, "Unión|sinotubular", "end") + lb(312, 552, "Ascendente|media", "end") + lb(410, 292, "Ascendente|distal", "end") + lb(620, 366, "Arco", "middle") + lb(786, 292, "Descendente|proximal", "start") + lb(886, 664, "Descendente|media", "start")) +
+    const lb = (x, y, s, an, dy) => s.split("|").map((l, i) => t(x, y + i * dy, l, an)).join("");
+    const tcrm = (dy) => art(aorta(Q, c, 0.9) + b("m1", [394, 1648, 672, 1516]) + b("m2", [380, 1518, 578, 1424]) + b("m3", [334, 1268, 551, 1297]) + b("m4", [471, 998, 606, 1180]) + b("m5", [628, 940, 666, 1152]) + b("m6", [885, 985, 765, 1175]) + b("m7", [818, 1393, 1026, 1425]) +
+        lb(352, 850, "Raíz", "end", dy) + lb(336, 730, "Unión|sinotubular", "end", dy) + lb(312, 552, "Ascendente|media", "end", dy) + lb(410, 292, "Ascendente|distal", "end", dy) + lb(620, 366, "Arco", "middle", dy) + lb(786, 292, "Descendente|proximal", "start", dy) + lb(886, 664, "Descendente|media", "start", dy)) +
         head("Cómo se mide · Angio-TC y resonancia", "TC y RM: de <em>borde interno a borde interno</em>") +
         key("b1", 196, 218, 1, "Dónde", "Siete niveles fijos, con <b>doble oblicuo</b>: el plano se alinea perpendicular al eje de la aorta.") +
         key("b2", 434, 218, 2, "Cuándo", "En <b>telediástole</b>, con sincronización al ECG. Misma técnica en cada control.") +
         key("b4", 672, 278, 3, "Excepciones", "Si la pared está enferma (trombo, hematoma, aortitis, disección), informar también <b>externo a externo</b>. En la raíz: máximo <b>seno a seno</b>.") +
-        ref("Esquema redibujado de la figura 12 de: " + src("aha") + " (adaptada de Borger 2018)<br>" + src("esc")),
+        ref("Esquema redibujado de la figura 12 de: " + src("aha") + " (adaptada de Borger 2018)<br>" + src("esc"));
+    S.push({ id: "medir-tc-rm", vb: [80, 170, 1060, 850], n: 4, bg: "l", t: 1.5, title: "Cómo se mide por angio-TC y resonancia", html: tcrm(31), tall: tcrm(42),
       notes: ["En tomografía y resonancia la regla cambia: de borde interno a borde interno, también en telediástole.", "Lo que no se negocia es el doble oblicuo. Medir en el axial puro corta la aorta en diagonal y la agranda.", "Son siete niveles. Si la pared está enferma se agrega la medida externa.", "» Avanza: ahora entramos al plano de los senos, que es donde está la discusión."] });
   }
 
@@ -226,7 +258,7 @@
     const ss = (k, x, y) => arrow(k, T4(T, ssMax(x, y)), mm.a, 8), sc = (k, a) => arrow(k, T4(T, [...seno(a), ...com(a)]), mm.b, 8);
     const K = ["RCC", "LCC", "NCC"].map((k) => SEN[k]);
 
-    S.push({ id: "seno-seno", n: 5, bg: "ct", t: 1.25, title: "Seno a seno",
+    S.push({ id: "seno-seno", vb: [110, 192, 900, 750], n: 5, bg: "ct", t: 1.25, title: "Seno a seno",
       html: base(ss("m1", K[0], K[1]) + ss("m2", K[0], K[2]) + ss("m3", K[2], K[1])) +
         head("El plano de los senos", "Seno a seno: la distancia <em>más amplia</em> de la raíz") +
         key("b1", 192, 236, `${tag("S-S · recomendada", "#FF9DBE")}<p style="margin-top:16px">Del fondo de un seno a la pared del seno vecino. Se trazan las <b>tres</b> y se informa la <b>máxima</b>.</p>`) +
@@ -235,7 +267,7 @@
         ref(src("aha", "esc") + "<br>" + src("zel")),
       notes: ["Este es el corte perpendicular a la raíz, como se ve en tomografía. No es un círculo: es un trébol.", "Seno a seno va de la pared de un seno a la pared del vecino. La guía americana de 2022 pide registrar la máxima de las tres.", "Hay dos variantes, máxima y media, y difieren 3,6 milímetros. Escriban en el informe cuál usaron."] });
 
-    S.push({ id: "seno-comisura", n: 5, bg: "ct", t: 1.25, title: "Seno a comisura",
+    S.push({ id: "seno-comisura", vb: [110, 192, 900, 750], n: 5, bg: "ct", t: 1.25, title: "Seno a comisura",
       html: base(sc("m1", K[0]) + sc("m2", K[2]) + sc("m3", K[1])) +
         head("El plano de los senos", "Seno a comisura: válida, pero <em>más corta</em>") +
         key("b1", 192, 236, `${tag("S-C · alternativa", "#8AD8FF")}<p style="margin-top:16px">Del fondo de un seno, por el centro, a la <b>comisura opuesta</b>. También son tres medidas.</p>`) +
@@ -245,14 +277,14 @@
       notes: ["Seno a comisura pasa por el centro y termina en la comisura opuesta, que es el punto más hundido del contorno. Por eso siempre es más corta.", "En esta tomografía el mismo paciente mide 56,1 de seno a seno y 51,1 de seno a comisura. Con una medida llega al umbral de 55; con la otra, no.", "No está mal medir así, pero hay que decirlo y no mezclarla con la otra en el seguimiento."] });
 
     const cc = (k, a, b) => arrow(k, T4(T, [...com(a), ...com(b)]), mm.c, 8);
-    S.push({ id: "comisura-comisura", n: 5, bg: "ct", t: 1.25, title: "Por qué no comisura a comisura",
+    S.push({ id: "comisura-comisura", vb: [110, 192, 900, 750], n: 5, bg: "ct", t: 1.25, title: "Por qué no comisura a comisura",
       html: base(cc("m1", K[1], K[2]) + cc("m2", K[0], K[2]) + cc("m3", K[0], K[1])) +
         head("El plano de los senos", "Comisura a comisura: <em>deja los senos por fuera</em>") +
         key("b1", 192, 236, `${tag("C-C · no usar", "#FF5C93", "#1F0423")}<p style="margin-top:16px">Une los tres puntos <b>más hundidos</b> del trébol. Los senos, que son lo que se dilata, quedan fuera de la medida.</p>`) +
         key("b2", 448, 250, `<h3>Cuánto se pierde</h3><div class="bars" style="--c1:90px;--c3:90px;gap:5px;margin-top:2px"><div><span>S-S</span>${bar(100, "#FF9DBE")}<b>100 %</b></div><div><span>S-C</span>${bar(pct(1 + R + CC), "#8AD8FF")}<b>${pct(1 + R + CC)} %</b></div><div><span>C-C</span>${bar(CC_PCT, "#FF5C93")}<b>${CC_PCT} %</b></div></div><p class="src" style="margin-top:4px">Cálculo en un trébol ideal, no en pacientes.</p>`) +
-        key("b4", 718, 224, `<h3>Una raíz de 50 mm parecería de ${Math.round(CC_PCT / 2)}</h3><p>Las guías solo describen S-S y S-C. No encontramos estudios que validen C-C contra eco ni contra desenlaces.</p>`) +
+        key("b4", 718, 224, `<h3>Una raíz de 50 mm parecería de ${Math.round(CC_PCT / 2)}</h3><p>Las guías solo describen S-S y S-C. No se han publicado estudios que validen C-C contra eco ni contra desenlaces.</p>`) +
         ref("Trébol ideal calibrado con las proporciones en TC de: " + src("suz") + "<br>" + src("esc", "aha")),
-      notes: ["¿Y por qué no de comisura a comisura? Porque las comisuras son los puntos más hundidos del contorno. La línea corta el trébol por dentro y deja los senos por fuera.", "En un modelo geométrico, una raíz de 50 milímetros parecería de 35. Aclaro que es un cálculo, no una serie de pacientes.", "Ninguna de las dos guías la propone y no encontré un estudio que la valide."] });
+      notes: ["¿Y por qué no de comisura a comisura? Porque las comisuras son los puntos más hundidos del contorno. La línea corta el trébol por dentro y deja los senos por fuera.", "En un modelo geométrico, una raíz de 50 milímetros parecería de 35. Aclaro que es un cálculo, no una serie de pacientes.", "Ninguna de las dos guías la propone y no se han publicado estudios que la validen."] });
   }
 
   /* ========== 6 · Evidencia de cada método ========== */
@@ -262,22 +294,28 @@
     const ring = (x, r, w, col) => `<circle cx="${x}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
     const mini = xf(0.205, mid(3) - 140, 176), tr = (p) => [f1(mid(4) + p[0] * 38), f1(cy + 6 + p[1] * 38)];
     const cards = [["Sístole o diástole", "1–2 mm", "La aorta se expande en sístole."], ["Con pared o sin pared", "34 → 38 mm", "La pared suma 1–3 mm por lado."], ["Cursor fuera del borde", "Error de trazo", "Sobre la pared o apenas por fuera."], ["Corte oblicuo", "38,9 → 43,3 mm", "Fuera del eje, la aorta crece."], ["Seno o comisura", "35 → 38 mm", "La línea elegida cambia el valor."]];
-    S.push({ id: "discrepancias", n: 6, bg: "l", t: 1.25, title: "Cinco fuentes de discrepancia",
+    const figs = [
+      ring(mid(0), 92, 12, "#F2A3BF") + ring(mid(0), 112, 5, "#37003C") + ring(mid(0), 84, 4, "#C2004A") + t(mid(0), cy - 6, "Diástole", "middle", "s") + t(mid(0), cy + 24, "adentro", "middle", "s") + t(mid(0), cy - 128, "Sístole afuera", "middle", "s"),
+      ring(mid(1), 96, 24, "#F2A3BF") + ring(mid(1), 109, 4, "#37003C") + ring(mid(1), 84, 4, "#37003C") + ar([mid(1) - 82, cy - 18, mid(1) + 82, cy - 18], "#0A5BB5") + ar([mid(1) - 109, cy + 22, mid(1) + 109, cy + 22], "#C2004A"),
+      ring(mid(2), 92, 22, "#F2A3BF") + ring(mid(2), 104, 4, "#37003C") + ar([mid(2) - 104, cy - 18, mid(2) + 104, cy - 18], "#0A5BB5") + `<path d="M${mid(2) - 122},${cy + 22} H${mid(2) + 122} M${mid(2) - 122},${cy + 4} v36 M${mid(2) + 122},${cy + 4} v36" stroke="#C2004A" stroke-width="5" fill="none"/>`,
+      `<path d="${aoLumen(mini)}" fill="#F2A3BF" stroke="#37003C" stroke-width="4"/>` + ar(T4(mini, [326, 1395, 568, 1395]), "#C2004A", 4) + ar(T4(mini, [352, 1470, 566, 1385]), "#0A5BB5", 4),
+    ];
+    const quinta = `<path d="${treLumen(tr, 38)}" fill="#F2A3BF" stroke="#37003C" stroke-width="5"/>` + ar(T4(tr, ssMax(-90, 30)), "#C2004A") + ar(T4(tr, [...seno(-90), ...com(-90)]), "#0A5BB5");
+    const discHead = head("Evidencia de cada método", "Por qué dos informes del mismo paciente <em>no coinciden</em>");
+    const discFin = box("take", "take", [110, 884, 1700], "Un cambio menor de <b>3 mm</b> puede ser solo la técnica: confirmar con TC o RM y con el mismo método.") +
+      ref("Esquema redibujado de: " + src("ele") + "<br>" + src("esc"));
+    S.push({ id: "discrepancias", tall: discHead + cards.map((k, i) => `<div class="drow" data-m="d${i}"><svg class="mini" viewBox="${mid(i) - 130} ${cy - 130} 260 260" aria-hidden="true">${[...figs, quinta][i]}</svg><div><h3>${i + 1}. ${k[0]}</h3><p class="v">${k[1]}</p><p>${k[2]}</p></div></div>`).join("") + discFin, n: 6, bg: "l", t: 1.25, title: "Cinco fuentes de discrepancia",
       html: art(`<g>${cards.map((_, i) => `<rect x="${X(i)}" y="200" width="${W}" height="660" rx="30" fill="#fff" stroke="#DCD3E3" stroke-width="2"/>`).join("")}` +
-        ring(mid(0), 92, 12, "#F2A3BF") + ring(mid(0), 112, 5, "#37003C") + ring(mid(0), 84, 4, "#C2004A") + t(mid(0), cy - 6, "Diástole", "middle", "s") + t(mid(0), cy + 24, "adentro", "middle", "s") + t(mid(0), cy - 128, "Sístole afuera", "middle", "s") +
-        ring(mid(1), 96, 24, "#F2A3BF") + ring(mid(1), 109, 4, "#37003C") + ring(mid(1), 84, 4, "#37003C") + ar([mid(1) - 82, cy - 18, mid(1) + 82, cy - 18], "#0A5BB5") + ar([mid(1) - 109, cy + 22, mid(1) + 109, cy + 22], "#C2004A") +
-        ring(mid(2), 92, 22, "#F2A3BF") + ring(mid(2), 104, 4, "#37003C") + ar([mid(2) - 104, cy - 18, mid(2) + 104, cy - 18], "#0A5BB5") + `<path d="M${mid(2) - 122},${cy + 22} H${mid(2) + 122} M${mid(2) - 122},${cy + 4} v36 M${mid(2) + 122},${cy + 4} v36" stroke="#C2004A" stroke-width="5" fill="none"/>` +
-        `<path d="${aoLumen(mini)}" fill="#F2A3BF" stroke="#37003C" stroke-width="4"/>` + ar(T4(mini, [326, 1395, 568, 1395]), "#C2004A", 4) + ar(T4(mini, [352, 1470, 566, 1385]), "#0A5BB5", 4) + `</g>` +
+        figs.join("") + `</g>` +
         trebol(tr, 38, c, 0.55) + arrow("m1", T4(tr, ssMax(-90, 30)), "#C2004A", 5) + arrow("m2", T4(tr, [...seno(-90), ...com(-90)]), "#0A5BB5", 5)) +
-        head("Evidencia de cada método", "Por qué dos informes del mismo paciente <em>no coinciden</em>") +
+        discHead +
         cards.map((k, i) => box("dc", "d" + i, [X(i) + 22, 590, W - 44, 250], `<h3 style="margin:0;font-size:30px;line-height:1.1"><span class="num" style="width:40px;height:40px;font-size:23px;margin-right:9px">${i + 1}</span>${k[0]}</h3><p style="margin:14px 0 6px;font-size:34px;font-weight:800;color:var(--a1);line-height:1.05">${k[1]}</p><p style="margin:0;font-size:25px;line-height:1.28;color:var(--mut)">${k[2]}</p>`)).join("") +
-        box("take", "take", [110, 884, 1700], "Un cambio menor de <b>3 mm</b> puede ser solo la técnica: confirmar con TC o RM y con el mismo método.") +
-        ref("Esquema redibujado de: " + src("ele") + "<br>" + src("esc")),
+        discFin,
       notes: ["Elefteriades resumió cinco razones por las que dos informes del mismo paciente no coinciden.", "Fase del ciclo, incluir o no la pared, dónde se pone el cursor, la oblicuidad y la línea en los senos. En su ejemplo, el corte oblicuo convierte 38,9 en 43,3 milímetros.", "Si se suman dos o tres de estos errores, pasamos un umbral quirúrgico sin que la aorta haya crecido."] });
 
     const col = (m, x, h, html) => box("card", m, [x, 200, 550, h], html);
     S.push({ id: "metodos", n: 6, bg: "d", t: 1.5, title: "Sensibilidad, especificidad y precisión",
-      html: head("Evidencia de cada método", "El eco es <em>muy específico</em>, pero se le escapan dilataciones") +
+      html: head("Evidencia de cada método", "El eco es <em>muy específico</em>, pero poco sensible") +
         col("b1", 110, 646, `${`<span class="badge" style="--k:#D7FF2E;--kt:#37003C">Ecocardiografía</span>`}<p class="src" style="margin:14px 0 4px">Detectar aorta ≥ 40 mm, con TC como referencia. Cohorte de 349 pacientes</p><p style="margin-top:14px"><b>Sensibilidad</b></p><div class="bars" style="margin-top:8px"><div><span>Senos</span>${bar(61, "var(--bad)")}<b>61 %</b></div><div><span>Ascendente</span>${bar(57, "var(--bad)")}<b>57 %</b></div></div><p style="margin-top:20px"><b>Especificidad</b></p><div class="bars" style="margin-top:8px"><div><span>Senos</span>${bar(96)}<b>96 %</b></div><div><span>Ascendente</span>${bar(100)}<b>100 %</b></div></div><p style="margin-top:24px">Sirve para <b>tamizar y seguir</b>. Un eco normal no descarta: hacer TC o RM al menos una vez.</p>`) +
         col("b2", 685, 646, `${`<span class="badge" style="--k:#04F5FF;--kt:#37003C">Angio-TC</span>`}<p class="src" style="margin:14px 0 4px">Diámetro máximo de la raíz en los mismos 112 pacientes</p><div class="bars" style="--c1:170px;--c3:120px;margin-top:18px;gap:18px"><div><span>TC 3D</span>${bar(100)}<b>49,1 mm</b></div><div><span>TC axial</span>${bar(92.7, "var(--a2)")}<b>45,5 mm</b></div><div><span>Eco</span>${bar(91.2, "var(--bad)")}<b>44,8 mm</b></div></div><p style="margin-top:26px">Un solo plano <b>subestima unos 4 mm</b>. El doble oblicuo encuentra el diámetro real.</p><p style="margin-top:18px">Reproducibilidad en eje corto:<br><b style="font-size:36px;color:var(--a1)">CCI 0,96–0,99</b></p><p style="margin-top:14px">Es el método de <b>referencia</b>.</p>`) +
         col("b4", 1260, 646, `${`<span class="badge" style="--k:#C79BFF;--kt:#37003C">Resonancia</span>`}<p class="src" style="margin:14px 0 4px">40 pacientes con Marfan, angio-RM sin contraste. Acuerdo entre observadores en los senos</p><div class="bars" style="--c1:200px;--c3:80px;margin-top:18px;gap:18px"><div><span>Borde interno</span>${bar(94)}<b>0,94</b></div><div><span>Borde externo</span>${bar(75, "var(--bad)")}<b>0,75</b></div></div><p style="margin-top:26px">Diferencia con el eco: <b>1,1 ± 2,3 mm</b> con borde interno y 6,9 ± 3,1 mm con externo.</p><p style="margin-top:18px">Las guías la aceptan <b>igual que la TC</b>. Sin radiación, conviene para controles repetidos en jóvenes.</p>`) +
@@ -288,12 +326,13 @@
 
   /* ========== 7 · Qué línea elegir ========== */
   {
-    const row = (k, m, cells) => `<tr class="it" style="--k:${k}">${cells.map((x) => `<td>${x}</td>`).join("")}</tr>`;
+    const COL = ["", "Tamaño", "Correlación con eco¹", "Acuerdo entre observadores", "Qué dicen las guías"];
+    const row = (k, m, cells) => `<tr class="it" style="--k:${k}">${cells.map((x, i) => `<td${cells.length > 2 && i ? ` data-t="${COL[i]}"` : ""}${i === 1 ? ' class="w"' : ""}>${x}</td>`).join("")}</tr>`;
     S.push({ id: "reproducibilidad", n: 7, bg: "l", t: 1.5, title: "Qué línea es más reproducible",
       html: head("Evidencia de cada línea", "La más reproducible: <em>seno a seno máxima</em>") +
         `<table class="tb" data-m="tb" style="${at(110, 186, 1700)}"><thead><tr><th style="width:330px">Línea en los senos</th><th style="width:370px">Tamaño</th><th style="width:270px">Correlación con eco¹</th><th style="width:310px">Acuerdo entre observadores</th><th>Qué dicen las guías</th></tr></thead><tbody>` +
-        row("#C2004A", "", ["Seno a seno<br>máxima", "<b>Referencia</b><small>La mayor de todas</small>", "<b>0,93</b>", "<b>CCI 0,99</b><small>Intraobservador 1,00¹</small>", "ACC/AHA 2022: registrar la máxima seno a seno (clase 1)"]) +
-        row("#7B2FF7", "", ["Seno a seno<br>media", "<b>−3,6 mm</b><small>frente a la máxima, por RM</small>", "<b>0,76</b>", "<b>CCI 0,97</b><small>Intraobservador 0,99¹</small>", "ESC 2024: seno a seno es la que mejor se ajusta al eco"]) +
+        row("#C2004A", "", ["Seno a seno <br>máxima", "<b>Referencia</b><small>La mayor de todas</small>", "<b>0,93</b>", "<b>CCI 0,99</b><small>Intraobservador 1,00¹</small>", "ACC/AHA 2022: registrar la máxima seno a seno (clase 1)"]) +
+        row("#7B2FF7", "", ["Seno a seno <br>media", "<b>−3,6 mm</b><small>frente a la máxima, por RM</small>", "<b>0,76</b>", "<b>CCI 0,97</b><small>Intraobservador 0,99¹</small>", "ESC 2024: seno a seno es la que mejor se ajusta al eco"]) +
         row("#0A5BB5", "", ["Seno a comisura", "<b>−1,3 a −2,6 mm</b><small>frente a seno a seno, por TC y RM</small>", "<b>0,70</b>", "<b>CCI 0,96–0,99</b><small>Todas las líneas en eje corto, por TC</small>", "ACC/AHA 2022: válida, pero siempre la misma línea"]) +
         row("#8D739A", "", ["Comisura a comisura", `<b>≈ −${100 - CC_PCT} %</b><small>Estimación geométrica</small>`, "<b>Sin datos</b>", "<b>Sin datos</b>", "No figura como medida de la raíz"]) + `</tbody></table>` +
         box("card", "b1", [110, 750, 840, 170], `<h3>A favor de seno a seno</h3><p>En Marfan coincidió con el eco (0 a 1,1 mm). Seno a comisura midió <b>2,9 a 3,7 mm menos</b>.</p>`) +
@@ -302,22 +341,22 @@
       notes: ["La línea más reproducible es la seno a seno máxima: coeficiente de 0,99 entre observadores y la mejor correlación con el eco. Ese dato viene de un resumen de congreso de 2025, con 103 pacientes.", "Seno a comisura también es reproducible. La diferencia no está en la precisión sino en que mide menos.", "Y tiene un punto a favor: Burman encontró que se relaciona mejor con la edad y la superficie corporal en sanos."] });
 
     const T = (p) => [f1(1610 + p[0] * 52), f1(352 + p[1] * 52)];
-    S.push({ id: "desenlaces", n: 7, bg: "d", t: 1.75, title: "Qué medida predice desenlaces",
+    S.push({ id: "desenlaces", vb: [1290, 180, 640, 330], n: 7, bg: "d", t: 1.75, title: "Qué medida predice desenlaces",
       html: art(trebol(T, 52, TH.d, 0.7) + arrow("m1", T4(T, ssMax(-90, 30)), "#FF9DBE", 6) + arrow("m2", T4(T, [...seno(-90), ...com(-90)]), "#8AD8FF", 6)) +
         head("Evidencia de cada línea", "¿Cuál se relaciona con <em>desenlaces</em>?") +
         box("card", "b1", [110, 200, 640, 340], `<h3>Seno a comisura</h3><p class="src">1.162 pacientes, TC o RM</p><div class="big" style="font-size:76px;margin-top:12px;color:#8AD8FF">50 <small>mm</small></div><p>El punto de quiebre de la raíz se obtuvo con el <b>promedio de las tres S-C</b>. Predijo eventos (<span style="white-space:nowrap">p = 0,017</span>).</p>`) +
         box("card", "b2", [770, 200, 600, 340], `<h3>Área de la raíz ÷ talla</h3><p class="src">771 pacientes con válvula tricúspide</p><div class="big" style="font-size:76px;margin-top:12px">HR ${num(4.04, 2)}</div><p>de muerte con <b>≥ 10 cm²/m</b> (IC 95 %: <span style="white-space:nowrap">2,69–6,23</span>). En bicúspides, área ascendente: HR 2,0.</p>`) +
-        `<table class="tb" data-m="tb2" style="${at(110, 552, 1700)}"><tbody>` + row("#D7FF2E", "", [`<span style="font-size:29px">Seno a seno</span>`, "Es la recomendada por <b style='font-size:27px'>concordancia</b>, no por desenlaces: <b style='font-size:27px'>ninguna cohorte encontrada</b> la compara con seno a comisura frente a disección o muerte. En 14 tomografías previas a una disección, ninguna llegó a 55 mm por seno a comisura."]) + `</tbody></table>` +
-        `<div class="fin" data-m="b4" style="${at(110, 692, 1700)}">` + [["1", "Eco", "Borde líder a borde líder, en telediástole"], ["2", "TC y RM", "Borde interno a interno, con doble oblicuo"], ["3", "En la raíz", "Tres medidas seno a seno; informar la máxima"], ["4", "Cerca del umbral", "Añadir área ÷ talla y anotar la línea usada"]].map((k) => `<div class="card it"><h3><span class="num" style="background:#00FF85;color:#37003C">${k[0]}</span>${k[1]}</h3><p>${k[2]}</p></div>`).join("") + `</div>` +
+        `<table class="tb" data-m="tb2" style="${at(110, 552, 1700)}"><tbody>` + row("#D7FF2E", "", [`<span style="font-size:29px">Seno a seno</span>`, "Es la recomendada por <b style='font-size:27px'>concordancia</b>, no por desenlaces: <b style='font-size:27px'>no se han publicado cohortes</b> que la comparen con seno a comisura frente a disección o muerte. En 14 tomografías previas a una disección, ninguna llegó a 55 mm por seno a comisura."]) + `</tbody></table>` +
+        `<div class="fin" data-m="b4" style="${at(110, 692, 1700)}">` + [["1", "Eco", "Borde externo a borde interno, en telediástole"], ["2", "TC y RM", "Borde interno a interno, con doble oblicuo"], ["3", "En la raíz", "Tres medidas seno a seno; informar la máxima"], ["4", "Cerca del umbral", "Añadir área ÷ talla y anotar la línea usada"]].map((k) => `<div class="card it"><h3><span class="num" style="background:#00FF85;color:#37003C">${k[0]}</span>${k[1]}</h3><p>${k[2]}</p></div>`).join("") + `</div>` +
         box("take", "take", [110, 896, 1700], "La mejor medida es la que se puede <b>repetir igual</b> en el siguiente control.") +
         ref(src("kalo", "mas", "mas2") + "<br>" + src("kal", "aha")),
-      notes: ["Esta es la parte incómoda. La mejor evidencia de desenlaces en la raíz, la del punto de quiebre de 50 milímetros, se obtuvo midiendo de seno a comisura.", "Seno a seno se recomienda porque concuerda con el eco, que es como se midió en la mayoría de estudios de cirugía profiláctica. Nadie ha comparado las dos líneas frente a disección o muerte.", "El predictor más fuerte es el área dividida por la talla: con 10 o más, el riesgo de muerte se multiplica por cuatro.", "Para llevar a casa: borde líder en eco, borde interno en TC y RM, máxima seno a seno en la raíz, y siempre la misma técnica."] });
+      notes: ["Un punto clave: la mejor evidencia de desenlaces en la raíz, la del punto de quiebre de 50 milímetros, se obtuvo midiendo de seno a comisura.", "Seno a seno se recomienda porque concuerda con el eco, que es como se midió en la mayoría de estudios de cirugía profiláctica. No se han publicado cohortes que comparen las dos líneas frente a disección o muerte.", "El predictor más fuerte es el área dividida por la talla: con 10 o más, el riesgo de muerte se multiplica por cuatro.", "Para llevar a casa: de borde externo a interno en eco, de interno a interno en TC y RM, máxima seno a seno en la raíz, y siempre la misma técnica."] });
   }
 
   /* ========== 8 · Gracias ========== */
   {
     const T = xf(0.86, 700, -585), m = (k, c) => arrow(k, T4(T, c), "#D7FF2E", 7);
-    S.push({ id: "gracias", n: 8, bg: "d", t: 0.25, title: "Gracias",
+    S.push({ id: "gracias", vb: [960, 60, 660, 900], n: 8, bg: "d", t: 0.25, title: "Gracias",
       html: art(aorta(T, TH.d, 1.15) + m("m1", [394, 1648, 672, 1516]) + m("m2", [380, 1518, 578, 1424]) + m("m3", [334, 1268, 551, 1297])) +
         `<img class="logo" data-m="logo" src="${LOGO}" alt="" style="${at(110, 84)}">` + box("cv-k", "kick", [110, 300], "BRIEF REVIEW") +
         `<h1 class="cv-t" data-m="h" style="${at(110, 410, 1000)}font-size:200px">Gracias</h1>` + box("cv-s", "sub", [110, 634, 900], "Medición de la aorta") + DR,
