@@ -14,6 +14,8 @@ assets/css/deck.css        Estilos de las presentaciones (lienzo 1920×1080)
 assets/js/temas.js         Registro de temas  ← aquí se agregan los temas
 assets/js/app.js           Lógica del sitio
 assets/js/deck.js          Navegación de presentaciones
+assets/js/brief.js         Motor de los Brief Reviews (morph, barra y teleprompter; usa gsap.min.js)
+assets/css/brief.css       Estilos de los Brief Reviews
 presentaciones/_plantilla  Plantilla para una presentación nueva
 ```
 
@@ -24,6 +26,15 @@ presentaciones/_plantilla  Plantilla para una presentación nueva
 3. Cambia `estado` a `"listo"` y pon el número de `diapositivas`.
 
 Navegación en las presentaciones: ← → o clic para avanzar, `F` pantalla completa.
+
+## Agregar un Brief Review
+
+1. Crea `presentaciones/<id>/` con `index.html` y `slides.js` (toma `medicion-aorta` como modelo).
+2. Añade un objeto a `ECHO_BRIEFS` en `assets/js/temas.js`; la tarjeta sale en la sección Presentaciones.
+3. Los bloques con el mismo `data-m`, y los trazos con el mismo `data-p`, se transforman de una diapositiva a la siguiente.
+4. Cada diapositiva de contenido lleva su fuente abajo y al centro con `ref()`.
+
+Teclas: ← → avanzar, `N` presentador con teleprompter, `Z` lupa, `L` foco, `M` índice, `F` pantalla completa.
 
 ## Paleta
 

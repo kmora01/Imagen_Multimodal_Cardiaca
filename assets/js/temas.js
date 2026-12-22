@@ -38,3 +38,17 @@ window.ECHO_MODALIDADES = [
   { id: "rm", nombre: "Resonancia magnética cardíaca", corto: "RM", portada: "violet",
     desc: "Secuencias, función, realce tardío, mapeo T1/T2 y caracterización tisular." },
 ];
+
+/* Brief Reviews: revisiones cortas, listas para presentar.
+   Cada una vive en presentaciones/<id>/ y usa brief.css y brief.js. */
+window.ECHO_BRIEFS = [
+  {
+    id: "medicion-aorta",
+    titulo: "Medición de la aorta",
+    resumen: "Umbrales de intervención, cómo medir por eco, angio-TC y resonancia, y la evidencia de cada línea de medida.",
+    modalidades: "Eco · TC · RM",
+    diapositivas: 8,
+    minutos: 18,
+    imagen: "assets/img/brief-medicion-aorta.jpg"
+  }
+];
