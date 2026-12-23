@@ -85,6 +85,9 @@
     wei: "Weinrich JM, et al. Int J Cardiovasc Imaging 2020;36:1533-42",
     her: "Hernandez-Pineda A, et al. Eur Heart J 2025;46(Supl 1), resumen de congreso",
     zel: "Zelis JM, et al. Eur Heart J Imaging Methods Pract 2026;4:qyag173",
+    tch: "Tchetche D, et al. (BAVARD). Circ Cardiovasc Interv 2019;12:e007107",
+    yam: "Yamauchi H, et al. JTCVS Tech 2026;35:102163",
+    gas: "Gasparyan V. Braz J Cardiovasc Surg 2020;35:821-3",
     suz: "Suzuki M, et al. Clin Anat 2021;34:333-41",
     mas: "Masri A, et al. Circulation 2016;134:1724-37",
     mas2: "Masri A, et al. Circ Cardiovasc Imaging 2017;10:e006249",
@@ -304,11 +307,11 @@
     S.push({ id: "comisura-comisura", vb: [110, 192, 900, 750], n: 5, bg: "ct", t: 1.25, title: "Por qué no comisura a comisura",
       html: base(cc("m1", K[1], K[2]) + cc("m2", K[0], K[2]) + cc("m3", K[0], K[1])) +
         head("El plano de los senos", "Comisura a comisura: <em>deja los senos por fuera</em>") +
-        key("b1", 192, 200, `${tag("C-C · no usar", "#FF5C93", "#1F0423")}<p style="margin-top:16px">Une los tres puntos <b>más hundidos</b> del trébol. Los senos, que son lo que se dilata, quedan fuera de la medida.</p>`) +
-        key("b2", 412, 310, `<h3>Pérdida frente a seno a seno</h3><div class="bars" style="--c1:62px;--c3:160px;gap:10px;margin-top:10px"><div><span>S-S</span>${bar(100, "#FF9DBE")}<b>Referencia</b></div><div><span>S-C</span>${bar(pct(1 + R + CC), "#8AD8FF")}<b>≈ −${100 - pct(1 + R + CC)} %</b></div><div><span>C-C</span>${bar(CC_PCT, "#FF5C93")}<b>≈ −${100 - CC_PCT} %</b></div></div><p class="src" style="margin-top:14px">En color, lo que mide la línea; en gris, lo que pierde.<br>Cálculo en un trébol ideal, no en pacientes.</p>`) +
-        key("b4", 742, 200, `<h3>De S-S a C-C se pierde cerca del ${100 - CC_PCT} %</h3><p>Las guías solo describen S-S y S-C. No se han publicado estudios que validen C-C contra eco ni contra desenlaces.</p>`) +
-        ref("Trébol ideal calibrado con las proporciones en TC de: " + src("suz") + "<br>" + src("esc", "aha")),
-      notes: ["¿Y por qué no de comisura a comisura? Porque las comisuras son los puntos más hundidos del contorno. La línea corta el trébol por dentro y deja los senos por fuera.", "Al pasar de seno a seno a comisura a comisura se pierde cerca del 30 por ciento de la dimensión; con seno a comisura, cerca del 7 por ciento. Aclaro que es un cálculo en un modelo geométrico, no una serie de pacientes.", "Ninguna de las dos guías la propone y no se han publicado estudios que la validen."] });
+        key("b1", 192, 200, `${tag("C-C · no para el diámetro de la raíz", "#FF5C93", "#1F0423")}<p style="margin-top:16px">Une los tres puntos <b>más hundidos</b> del trébol. Los senos, que son lo que se dilata, quedan fuera de la medida.</p>`) +
+        key("b2", 412, 310, `<h3>Pérdida frente a seno a seno</h3><div class="bars" style="--c1:62px;--c3:160px;gap:10px;margin-top:10px"><div><span>S-S</span>${bar(100, "#FF9DBE")}<b>Referencia</b></div><div><span>S-C</span>${bar(pct(1 + R + CC), "#8AD8FF")}<b>≈ −${100 - pct(1 + R + CC)} %</b></div><div><span>C-C</span>${bar(CC_PCT, "#FF5C93")}<b>≈ −${100 - CC_PCT} %</b></div></div><p class="src" style="margin-top:14px">En color, lo que mide la línea; en gris, lo que pierde. Cálculo en un trébol ideal; en 40 pacientes con TC, C-C midió ≈ 25 % menos que el seno.</p>`) +
+        key("b4", 742, 200, `<h3>De S-S a C-C se pierde cerca del ${100 - CC_PCT} %</h3><p>No sirve para decidir por diámetro. <b>Sí se usa para planear</b> TAVI en válvula bicúspide y cirugía valvular.</p>`) +
+        ref("Trébol ideal calibrado con las proporciones en TC de: " + src("suz") + "<br>" + src("tch", "yam") + "<br>" + src("esc", "aha")),
+      notes: ["¿Y por qué no de comisura a comisura? Porque las comisuras son los puntos más hundidos del contorno. La línea corta el trébol por dentro y deja los senos por fuera.", "Al pasar de seno a seno a comisura a comisura se pierde cerca del 30 por ciento de la dimensión; con seno a comisura, cerca del 7 por ciento. Aclaro que es un cálculo en un modelo geométrico.", "En pacientes va en la misma dirección: en 40 tomografías previas a cirugía de David, la distancia entre comisuras midió 32 a 37 milímetros y los senos 44 a 47, cerca de 25 por ciento menos. Ojo: allí se midió en la punta de las comisuras, no en el plano de los senos.", "Las guías de aorta describen seno a seno y seno a comisura para decidir por diámetro. Pero la distancia intercomisural sí se reporta en la válvula: en TAVI sobre válvula bicúspide se mide 4 milímetros por encima del anillo y puede ayudar cuando la talla está en zona gris. El anillo sigue siendo la medida principal.", "También se usa en la cirugía de David, para ubicar las comisuras, y en la reconstrucción con pericardio, para calcular el tamaño de las valvas. Es una medida para planear la intervención, no para vigilar el aneurisma."] });
   }
 
   /* ========== 6 · Evidencia de cada método ========== */
@@ -350,19 +353,20 @@
 
   /* ========== 7 · Qué línea elegir ========== */
   {
-    const COL = ["", "Tamaño", "Correlación con eco¹", "Acuerdo entre observadores", "Qué dicen las guías"];
+    const COL = ["", "Tamaño", "Correlación con eco¹", "Acuerdo entre observadores", "Guías y uso"];
     const row = (k, m, cells) => `<tr class="it" style="--k:${k}">${cells.map((x, i) => `<td${cells.length > 2 && i ? ` data-t="${COL[i]}"` : ""}${i === 1 ? ' class="w"' : ""}>${x}</td>`).join("")}</tr>`;
     S.push({ id: "reproducibilidad", n: 7, bg: "l", t: 1.5, title: "Qué línea es más reproducible",
       html: head("Evidencia de cada línea", "La más reproducible: <em>seno a seno máxima</em>") +
-        `<table class="tb" data-m="tb" style="${at(110, 186, 1700)}"><thead><tr><th style="width:330px">Línea en los senos</th><th style="width:370px">Tamaño</th><th style="width:270px">Correlación con eco¹</th><th style="width:310px">Acuerdo entre observadores</th><th>Qué dicen las guías</th></tr></thead><tbody>` +
+        `<table class="tb" data-m="tb" style="${at(110, 186, 1700)}"><thead><tr><th style="width:330px">Línea en los senos</th><th style="width:370px">Tamaño</th><th style="width:270px">Correlación con eco¹</th><th style="width:310px">Acuerdo entre observadores</th><th>Guías y uso</th></tr></thead><tbody>` +
         row("#C2004A", "", ["Seno a seno <br>máxima", "<b>Referencia</b><small>La mayor de todas</small>", "<b>0,93</b>", "<b>CCI 0,99</b><small>Intraobservador 1,00¹</small>", "ACC/AHA 2022: registrar la máxima seno a seno (clase 1)"]) +
         row("#7B2FF7", "", ["Seno a seno <br>media", "<b>−3,6 mm</b><small>frente a la máxima, por RM</small>", "<b>0,76</b>", "<b>CCI 0,97</b><small>Intraobservador 0,99¹</small>", "ESC 2024: seno a seno es la que mejor se ajusta al eco"]) +
         row("#0A5BB5", "", ["Seno a comisura", "<b>−1,3 a −2,6 mm</b><small>frente a seno a seno, por TC y RM</small>", "<b>0,70</b>", "<b>CCI 0,96–0,99</b><small>Todas las líneas en eje corto, por TC</small>", "ACC/AHA 2022: válida, pero siempre la misma línea"]) +
-        row("#8D739A", "", ["Comisura a comisura", `<b>≈ −${100 - CC_PCT} %</b><small>Estimación geométrica</small>`, "<b>Sin datos</b>", "<b>Sin datos</b>", "No figura como medida de la raíz"]) + `</tbody></table>` +
-        box("card", "b1", [110, 750, 840, 170], `<h3>A favor de seno a seno</h3><p>En Marfan coincidió con el eco (0 a 1,1 mm). Seno a comisura midió <b>2,9 a 3,7 mm menos</b>.</p>`) +
-        box("card", "b2", [970, 750, 840, 170], `<h3>A favor de seno a comisura</h3><p>En 120 sanos por RM se ajustó mejor a <b>edad y superficie corporal</b>. Tiene valores normales propios.</p>`) +
-        ref("¹ " + src("her") + " · " + src("zel", "leo") + "<br>" + src("bur", "ams", "rod") + "<br>Guías: Circulation 2022;146:e334-e482 · Eur Heart J 2024;45:3538-3700"),
-      notes: ["La línea más reproducible es la seno a seno máxima: coeficiente de 0,99 entre observadores y la mejor correlación con el eco. Ese dato viene de un resumen de congreso de 2025, con 103 pacientes.", "Seno a comisura también es reproducible. La diferencia no está en la precisión sino en que mide menos.", "Y tiene un punto a favor: Burman encontró que se relaciona mejor con la edad y la superficie corporal en sanos."] });
+        row("#8D739A", "", ["Comisura a comisura", `<b>≈ −${100 - CC_PCT} %</b><small>Estimación geométrica</small>`, "<b>Sin datos</b>", "<b>CCI 0,96</b><small>Cirujano y algoritmo²</small>", "Para planear intervención valvular, no para vigilar la raíz"]) + `</tbody></table>` +
+        box("card", "b1", [110, 752, 553, 172], `<h3>A favor de seno a seno</h3><p>En Marfan coincidió con el eco (0 a 1,1 mm); S-C midió <b>2,9 a 3,7 mm menos</b>.</p>`) +
+        box("card", "b2", [683, 752, 553, 172], `<h3>A favor de seno a comisura</h3><p>En 120 sanos por RM se ajustó mejor a <b>edad y superficie corporal</b>.</p>`) +
+        box("card", "b4", [1257, 752, 553, 172], `<h3>Dónde se usa C-C</h3><p><b>TAVI en bicúspide³</b>, cirugía de David² y reconstrucción valvular⁴.</p>`) +
+        ref("¹ " + src("her") + " · ² " + src("yam") + " · ³ " + src("tch") + "<br>⁴ " + src("gas") + " · " + src("zel", "leo") + "<br>" + src("bur", "ams", "rod") + "<br>Guías: Circulation 2022;146:e334-e482 · Eur Heart J 2024;45:3538-3700"),
+      notes: ["La línea más reproducible es la seno a seno máxima: coeficiente de 0,99 entre observadores y la mejor correlación con el eco. Ese dato viene de un resumen de congreso de 2025, con 103 pacientes.", "Seno a comisura también es reproducible. La diferencia no está en la precisión sino en que mide menos.", "Y tiene un punto a favor: Burman encontró que se relaciona mejor con la edad y la superficie corporal en sanos.", "Comisura a comisura tiene otro papel: planear TAVI en válvula bicúspide, cirugía de David o reconstrucción de las valvas. El 0,96 compara a un cirujano con un algoritmo, en tomografía."] });
 
     const T = (p) => [f1(1610 + p[0] * 52), f1(352 + p[1] * 52)];
     S.push({ id: "desenlaces", vb: [1290, 180, 640, 330], n: 7, bg: "d", t: 1.75, title: "Qué medida predice desenlaces",
