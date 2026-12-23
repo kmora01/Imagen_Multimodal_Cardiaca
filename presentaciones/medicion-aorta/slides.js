@@ -72,6 +72,7 @@
     vhd: "Praz F, et al. Guías ESC/EACTS 2025. Eur Heart J 2025;46:4635-4736",
     aha: "Isselbacher EM, et al. Guía ACC/AHA 2022. Circulation 2022;146:e334-e482",
     pape: "Pape LA, et al. (IRAD). Circulation 2007;116:1120-7",
+    wu: "Wu J, et al. Eur Heart J Imaging Methods Pract 2023;1:qyad019",
     paru: "Paruchuri V, et al. Cardiology 2015;131:265-72",
     kalo: "Kalogerakos PD, et al. J Am Heart Assoc 2021;10:e020645",
     rod: "Rodríguez-Palomares JF, et al. J Am Soc Echocardiogr 2016;29:819-26",
@@ -221,6 +222,24 @@
         box("take", "take", [110, 868, 1700], "Decidir entre 50 y 55 mm exige una medida con error <b>menor que la diferencia</b> entre umbrales.") +
         ref(src("pape", "paru") + "<br>" + src("kalo", "aha")),
       notes: ["IRAD mostró que casi seis de cada diez disecciones tipo A ocurren por debajo de 55 milímetros. Ojo: el diámetro se midió después de la disección, y la aorta crece al disecarse.", "La paradoja se explica con el denominador. Casi todo el mundo tiene la aorta pequeña. Cuando se corrige por la población, el riesgo relativo desde 45 milímetros se dispara.", "La escala es logarítmica: el cero equivale a un riesgo relativo de 1, y cada unidad multiplica el riesgo por diez. Por debajo de 35 milímetros el riesgo es menor que el de la población general; desde 45, casi 350 veces mayor.", "Y la raíz es más maligna que la ascendente: su curva de riesgo quiebra en 50 y la ascendente en 52,5. Por eso la guía separa los dos fenotipos.", "Guarden este dato: en ese estudio la raíz se midió de seno a comisura. Vamos a volver a él."] });
+  }
+
+  {
+    // Wu 2023, tabla suplementaria 2: [grupo, personas, disecciones tipo A]; "≥ 45" suma sus cinco grupos
+    const G = [["&lt; 35 mm", 513470, 1415], ["35–39 mm", 103636, 1435], ["40–44 mm", 23096, 1062], ["≥ 45 mm", 6885, 1127]];
+    const P = G.reduce((s, g) => s + g[1], 0), D = G.reduce((s, g) => s + g[2], 0), es = (x, d = 1) => x.toFixed(d).replace(".", ",") + " %";
+    const cel = (tit, v, txt, k, max) => `<div class="pc"><small>${tit}</small>${bar(Math.max(1, (100 * v) / max).toFixed(1), k)}<b>${txt}</b></div>`;
+    const c1 = "Del total de personas", c2 = "Del total de disecciones", c3 = "Personas del grupo con disección";
+    S.push({ id: "evidencia-paradoja", n: 3, bg: "d", t: 1, title: "Por qué se disecan aortas pequeñas",
+      html: head("Evidencia de los umbrales", "¿Por qué hay tantas disecciones <em>en aortas pequeñas</em>?") +
+        box("card", "b2", [110, 200, 1700, 520], `<div class="pd"><div class="hd"><span>Diámetro</span><span><b>Personas</b>porcentaje del total de personas</span><span><b>Disecciones</b>porcentaje del total de disecciones</span><span><b>Prevalencia en el grupo</b>personas del grupo con disección</span></div>${G.map(([d, p, x], i) => {
+          const a = (100 * p) / P, b = (100 * x) / D, c = (100 * x) / p;
+          return `<div><span class="g">${d}</span>${cel(c1, a, es(a), "var(--a2)", 100)}${cel(c2, b, es(b), "var(--a1)", 100)}${cel(c3, c, `${es(c, c < 1 ? 2 : 1)}<i>1 de ${Math.round(p / x)}</i>`, "var(--bad)", 100)}</div>`;
+        }).join("")}</div>`) +
+        box("card", "b0", [110, 742, 1700, 106], `<p style="margin-top:-8px;text-align:center;font-size:25px;line-height:1.3"><b>647.087 adultos con ecocardiograma en un hospital de China · 5.039 disecciones tipo A</b><br>Población hospitalaria: la prevalencia no equivale a la de la población general.</p>`) +
+        box("take", "take", [110, 868, 1700], "Con menos de 35 mm el riesgo individual es bajo, pero ahí está el <b>79 % de las personas</b> y por eso el <b>28 % de las disecciones</b>.") +
+        ref(src("wu")),
+      notes: ["Aquí se entiende la paradoja. Lean la tabla de izquierda a derecha.", "Primera columna: casi ocho de cada diez personas tienen la aorta por debajo de 35 milímetros. Desde 45 milímetros, apenas una de cada cien.", "Segunda columna: aun así, el 28 por ciento de las disecciones ocurre por debajo de 35, y más de la mitad por debajo de 40.", "Tercera columna: el riesgo individual va al revés. Por debajo de 35 tiene disección 1 de cada 363 personas; desde 45, 1 de cada 6.", "Es una cohorte hospitalaria china, de personas a quienes se les pidió un ecocardiograma. Las proporciones entre grupos ilustran la idea; la prevalencia no se debe trasladar a la población general."] });
   }
 
   /* ========== 4 · Cómo se mide: eco → TC y RM ========== */

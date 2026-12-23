@@ -48,7 +48,7 @@ window.ECHO_BRIEFS = [
     resumen: "Umbrales de intervención, insuficiencia aórtica, cómo medir por eco, angio-TC y resonancia, y la evidencia de cada línea de medida.",
     modalidades: "Eco · TC · RM",
     diapositivas: 8,
-    minutos: 19,
+    minutos: 20,
     imagen: "assets/img/brief-medicion-aorta.jpg"
   }
 ];

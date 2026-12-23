@@ -84,6 +84,13 @@ body { font-family: var(--es-font); }
 .bar.dv i { position: absolute; top: 0; }
 .bar.dv::after { content: ""; position: absolute; left: var(--z); top: -10px; bottom: -10px; width: 3px; margin-left: -1.5px; background: var(--fg, #fff); }
 .bars .lg10 { font-weight: 400; }
+/* Personas, disecciones y prevalencia por grupo de diámetro */
+.pd { display: grid; gap: 30px; margin-top: 2px; }
+.pd > div { display: grid; grid-template-columns: 150px repeat(3, 1fr); gap: 44px; align-items: center; }
+.pd .hd { align-items: end; font-size: 22px; line-height: 1.25; color: var(--mut); } .pd .hd b { display: block; font-size: 30px; color: var(--fg); }
+.pd .g { font-size: 30px; font-weight: 600; white-space: nowrap; }
+.pc { display: grid; grid-template-columns: 1fr 118px; gap: 16px; align-items: center; } .pc small { display: none; }
+.pc b { font-size: 31px; line-height: 1.05; text-align: right; white-space: nowrap; } .pc b i { display: block; font-style: normal; font-weight: 400; font-size: 23px; margin-top: 5px; color: var(--mut); }
 .bars.log > .hd { font-size: 20px; line-height: 1.15; color: var(--mut); align-items: end; }
 .bars .hd span:nth-child(n+3) { text-align: right; }
 .bars .hd .z { position: relative; height: 24px; }
@@ -157,6 +164,8 @@ body.presenter #viewport { right: 40%; } body.presenter #hud { left: 30%; } body
 .tall .card .src, .tall .tb td small { font-size: 25px !important; } .tall .ref { font-size: 22px; line-height: 1.4; margin-top: 10px; }
 .tall .bars > div { font-size: 29px; } .tall .bars b { font-size: 31px; }
 .tall .bars.log > div { grid-template-columns: 146px 1fr 100px 100px; } .tall .bars.log > .hd { font-size: 23px; }
+.tall .pd { gap: 28px; } .tall .pd .hd { display: none; } .tall .pd > div { grid-template-columns: 1fr; gap: 12px; } .tall .pd > div + div + div { border-top: 2px solid var(--line); padding-top: 24px; }
+.tall .pd .g { font-size: 34px; } .tall .pc { grid-template-columns: 1fr 136px; gap: 4px 18px; } .tall .pc small { display: block; grid-column: 1 / -1; font-size: 25px; color: var(--mut); }
 .tall .take { font-size: 31px; text-align: left; }
 .tall .fin { grid-template-columns: 1fr; } .tall .fin .card { height: auto; } .tall .fin .card h3 { font-size: 32px; }
 .tall .st { padding: 22px 28px; } .tall .st b { font-size: 46px; } .tall .st p { font-size: 30px; margin-top: 8px; } .tall .st .cl { position: absolute; right: 24px; top: 22px; font-size: 25px; }
