@@ -114,7 +114,7 @@ window.BRIEF = (function () {
         const put = (v) => (el.textContent = v.toFixed(dec).replace(".", ","));
         gsap.to(o, { v: to, duration: 1.5, delay: D, ease: "power2.out", onUpdate: () => put(o.v), onComplete: () => put(to) });
       });
-      $$(".bar i", sl).filter(fresh).forEach((b, i) => gsap.fromTo(b, { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 1.1, delay: D + i * 0.12, ease: "power3.out" }));
+      $$(".bar i", sl).filter(fresh).forEach((b, i) => gsap.fromTo(b, { scaleX: 0, transformOrigin: b.matches(".neg") ? "100% 50%" : "0 50%" }, { scaleX: 1, duration: 1.1, delay: D + i * 0.12, ease: "power3.out" }));
       const items = $$(".it", sl).filter(fresh);
       if (items.length) gsap.fromTo(items, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, delay: D, stagger: Math.min(0.1, 1.2 / items.length), ease: "power3.out", clearProps: "transform,opacity" });
       $$(".art .dr", sl).forEach((p, i) => { const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.1, delay: D + i * 0.05, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset" }); });

@@ -77,6 +77,17 @@ body { font-family: var(--es-font); }
 .bars b { font-size: 29px; font-weight: 700; text-align: right; white-space: nowrap; }
 .bar { height: 28px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; width: var(--w); border-radius: 999px; background: var(--k, var(--a1)); }
+/* Barras divergentes en escala logarítmica: nacen en RR 1 */
+.bars.log > div { grid-template-columns: 128px 1fr 92px 92px; gap: 14px; }
+.bars.log span { white-space: nowrap; } .bars.log .hd span { white-space: normal; }
+.bar.dv { position: relative; overflow: visible; }
+.bar.dv i { position: absolute; top: 0; }
+.bar.dv::after { content: ""; position: absolute; left: var(--z); top: -10px; bottom: -10px; width: 3px; margin-left: -1.5px; background: var(--fg, #fff); }
+.bars .lg10 { font-weight: 400; }
+.bars.log > .hd { font-size: 20px; line-height: 1.15; color: var(--mut); align-items: end; }
+.bars .hd span:nth-child(n+3) { text-align: right; }
+.bars .hd .z { position: relative; height: 24px; }
+.bars .hd .z i { position: absolute; left: var(--z); transform: translateX(-50%); font-style: normal; white-space: nowrap; }
 .tb { border-collapse: separate; border-spacing: 0 10px; width: 1700px; }
 .tb th { font-size: 23px; font-weight: 600; text-align: left; padding: 0 22px; color: var(--mut); vertical-align: bottom; line-height: 1.2; }
 .tb td { background: var(--card); padding: 17px 22px; font-size: 27px; line-height: 1.22; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
@@ -145,6 +156,7 @@ body.presenter #viewport { right: 40%; } body.presenter #hud { left: 30%; } body
 .tall .card { padding: 28px 30px; } .tall .card h3 { font-size: 34px; } .tall .card p, .tall .fin .card p { font-size: 30px; }
 .tall .card .src, .tall .tb td small { font-size: 25px !important; } .tall .ref { font-size: 22px; line-height: 1.4; margin-top: 10px; }
 .tall .bars > div { font-size: 29px; } .tall .bars b { font-size: 31px; }
+.tall .bars.log > div { grid-template-columns: 146px 1fr 100px 100px; } .tall .bars.log > .hd { font-size: 23px; }
 .tall .take { font-size: 31px; text-align: left; }
 .tall .fin { grid-template-columns: 1fr; } .tall .fin .card { height: auto; } .tall .fin .card h3 { font-size: 32px; }
 .tall .st { padding: 22px 28px; } .tall .st b { font-size: 46px; } .tall .st p { font-size: 30px; margin-top: 8px; } .tall .st .cl { position: absolute; right: 24px; top: 22px; font-size: 25px; }
