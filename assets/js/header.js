@@ -34,7 +34,7 @@
   ];
 
   const dark = document.body.classList.contains("theme-dark");
-  const LOGO = dark ? "assets/img/logo-oscuro.svg?v=202612231058" : "assets/img/logo.svg?v=202612231058";
+  const LOGO = dark ? "assets/img/logo-oscuro.svg?v=202612251737" : "assets/img/logo.svg?v=202612251737";
   const here = location.pathname.split("/").pop() + location.search;
   const isCur = (h) => !h.includes("#") && h === (here || "index.html");
   const chev = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>`;

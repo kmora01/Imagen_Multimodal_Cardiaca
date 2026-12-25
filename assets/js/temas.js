@@ -16,16 +16,17 @@ window.ECHO_TEMAS = [
     titulo: "Métodos físicos en ecocardiografía",
     modulo: "Fundamentos",
     resumen:
-      "Bases físicas del ultrasonido: ondas, frecuencia, impedancia acústica, resolución, Doppler y artefactos.",
+      "Del pulso de ultrasonido a la interpretación de la imagen: ondas, resolución, armónicos, 3D, Doppler, artefactos, contraste, seguridad y novedades. Incluye dos casos, cuatro simuladores y autoevaluación.",
     objetivos: [
       "Comprender cómo se genera y se propaga el ultrasonido en los tejidos.",
-      "Relacionar frecuencia, longitud de onda y resolución con la calidad de imagen.",
-      "Aplicar el principio Doppler a la medición de velocidades de flujo.",
-      "Reconocer los artefactos más frecuentes y cómo corregirlos."
+      "Relacionar frecuencia, resolución y cadencia de cuadros con la calidad de imagen en 2D, armónicos y 3D.",
+      "Aplicar el principio Doppler a velocidades, presiones, flujos y movimiento del miocardio.",
+      "Reconocer los artefactos según la guía ASE 2026 y diferenciarlos de estructuras reales.",
+      "Usar los índices mecánico y térmico para un estudio seguro, con y sin contraste."
     ],
-    duracion: "—",
-    diapositivas: 0,
-    estado: "preparacion",
+    duracion: "60 min",
+    diapositivas: 32,
+    estado: "listo",
     portada: "energy"
   }
 ];

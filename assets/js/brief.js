@@ -2,7 +2,7 @@
    Adaptado del motor de MAPA Decoded: lienzo 1920×1080, transición "morph" (FLIP) con GSAP,
    barra del presentador, lupa, foco, índice y modo presentador con notas.
 
-   Uso: BRIEF.start({ id, slides, exit })
+   Uso: BRIEF.start({ id, slides, exit, fin })   fin = texto final del teleprompter (opcional)
    slide = { id, n, bg: "d"|"l", title, html, notes: [..], t }
      n     número de diapositiva; varios cuadros seguidos con el mismo n son pasos de la misma diapositiva
      notes párrafos del teleprompter; los que empiezan con "»" son acciones
@@ -10,7 +10,8 @@
    Morph:
      data-m="clave"  bloque HTML que vuela y cambia de tamaño entre diapositivas
      data-p="clave"  <path> del SVG .art que se deforma punto a punto
-     data-l="clave"  flecha de medición (BRIEF.arrow) que se desplaza y rota */
+     data-l="clave"  flecha de medición (BRIEF.arrow) que se desplaza y rota
+   Simuladores: los clics y gestos dentro de un bloque .sim no cambian de diapositiva. */
 window.BRIEF = (function () {
   const gsap = window.gsap;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -251,7 +252,7 @@ window.BRIEF = (function () {
   </aside>
   <div id="menu" hidden><h3>Diapositivas</h3><button id="menu-x" type="button" aria-label="Cerrar el índice">✕</button><div class="menu-grid"></div></div>`;
 
-  function start({ id, slides, exit }) {
+  function start({ id, slides, exit, fin = "Fin del Brief Review" }) {
     document.body.insertAdjacentHTML("afterbegin", UI);
     const body = document.body, hud = $("#hud"), total = slides[slides.length - 1].n;
     const frames = (n) => slides.filter((s) => s.n === n);
@@ -304,7 +305,7 @@ window.BRIEF = (function () {
       $("#pr-t").textContent = `≈ ${Math.round((s.t || 0.5) * 60)} s · minuto ${Math.floor(plan[i])} de ${Math.round(acc)}`;
       const el = $("#pr-body"); el.style.fontSize = size + "px"; el.scrollTop = 0;
       el.innerHTML = (s.notes || ["(Sin notas.)"]).map((x) => (x[0] === "»" ? `<p class="cue">${x.slice(1).trim()}</p>` : `<p>${x}</p>`)).join("");
-      $("#pr-next").textContent = nx ? nx.title : "Fin del Brief Review"; clock();
+      $("#pr-next").textContent = nx ? nx.title : fin; clock();
     }
     function presenter() {
       const on = body.classList.toggle("presenter"); $("#prompter").hidden = !on; clearInterval(tick); stopAuto();
@@ -320,12 +321,14 @@ window.BRIEF = (function () {
     const fs = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
     const act = { prev: () => deck.go(deck.target - 1), next: () => deck.go(deck.target + 1), menu: () => toggleMenu(), fs, zoom: () => setZoom(!zoomOn), spot: () => setSpot(!spotOn), pres: presenter };
     $("[data-a=out]").href = exit;
+    if (window.top !== window) $("[data-a=out]").target = "_top"; /* incrustada en la página del tema */
     hud.onclick = (e) => { const b = e.target.closest("button"); if (b) { act[b.dataset.a](); b.blur(); } };
     $("#v-big").onclick = () => { body.classList.toggle("rotated"); deck.fit(); };
     addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key, l = k.toLowerCase(), onBtn = e.target.closest && e.target.closest("button, a");
       if ((k === "Enter" || k === " ") && onBtn) return;
+      if (e.target.matches && e.target.matches("input") && /^(Arrow|Page|Home|End)/.test(k)) return; /* mueve el control del simulador */
       if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); act.next(); }
       else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); act.prev(); }
       else if (k === "Home") deck.go(0); else if (k === "End") deck.go(slides.length - 1);
@@ -333,10 +336,10 @@ window.BRIEF = (function () {
       else if (l === "m") toggleMenu(); else if (l === "z") act.zoom(); else if (l === "l") act.spot(); else if (l === "f") fs(); else if (l === "n") presenter();
       else if (l === "s" && body.classList.contains("presenter")) auto();
     });
-    $("#viewport").addEventListener("click", (e) => { if (e.target.closest("a") || swiped) return; const w = $("#viewport").clientWidth; deck.go(deck.target + (e.clientX > w / 3 ? 1 : -1)); });
+    $("#viewport").addEventListener("click", (e) => { if (e.target.closest("a, .sim") || swiped) return; const w = $("#viewport").clientWidth; deck.go(deck.target + (e.clientX > w / 3 ? 1 : -1)); });
     let tx = null, tx0 = 0, ty = null, swiped = false;
     const vp = $("#viewport");
-    vp.addEventListener("touchstart", (e) => { tx = tx0 = e.touches[0].clientX; ty = e.touches[0].clientY; swiped = false; }, { passive: true });
+    vp.addEventListener("touchstart", (e) => { if (e.target.closest(".sim input")) { tx = null; return; } tx = tx0 = e.touches[0].clientX; ty = e.touches[0].clientY; swiped = false; }, { passive: true });
     vp.addEventListener("touchend", (e) => {
       if (tx === null) return; const rot = body.classList.contains("rotated");
       const d = rot ? ty - e.changedTouches[0].clientY : tx - e.changedTouches[0].clientX; tx = null;

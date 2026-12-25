@@ -1,0 +1,87 @@
+/* Imagen Multimodal Cardíaca · Revisiones de tema. Complementa brief.css con figuras dentro de tarjetas,
+   simuladores con controles, preguntas de caso y escalas. */
+
+/* ---------- Tarjeta con figura ---------- */
+.fc { display: flex; flex-direction: column; box-sizing: border-box; padding: 22px 26px; }
+.fc h3 { margin-top: 14px; font-size: 30px; }
+.fc p { font-size: 24px; line-height: 1.3; }
+.fc p + p { margin-top: 8px; }
+.fg { display: block; width: 100%; flex: 1 1 0; min-height: 0; overflow: visible; }
+.fg text { font-family: var(--es-font); font-size: 22px; font-weight: 600; fill: var(--fg); }
+.fg text.m { font-weight: 400; fill: var(--mut); }
+.eco { border-radius: 18px; background: #14021A; overflow: hidden; }
+.eco text { fill: #fff; } .eco text.m { fill: rgba(255,255,255,.8); }
+.box { box-sizing: border-box; }
+.fx { display: inline-block; font-weight: 700; font-size: 34px; color: var(--fg); white-space: nowrap; }
+.fx small { font-size: .7em; font-weight: 500; }
+.lst { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 26px; line-height: 1.3; color: var(--mut); }
+.lst li { padding-left: 30px; position: relative; } .lst b { color: var(--fg); font-weight: 600; }
+.lst li::before { content: ""; position: absolute; left: 0; top: 11px; width: 13px; height: 13px; border-radius: 50%; background: var(--k, var(--a1)); }
+
+/* ---------- Mapa del tema ---------- */
+.mp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.mp .card { box-sizing: border-box; height: 300px; border-top: 10px solid var(--k); }
+.mp .card h3 { font-size: 36px; } .mp .card p { font-size: 27px; }
+.mp .n { display: block; font-size: 26px; font-weight: 700; color: var(--mut); margin-bottom: 6px; }
+
+/* ---------- Simuladores ---------- */
+.sim { pointer-events: none; display: grid; grid-template-columns: 560px 1fr; gap: 44px; box-sizing: border-box; cursor: default; }
+.is-active .sim { pointer-events: auto; }
+.sim .ctl { display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+.sim label { display: block; font-size: 27px; font-weight: 600; }
+.sim label b { float: right; font-size: 32px; font-weight: 800; color: var(--a1); font-variant-numeric: tabular-nums; }
+.sim input { display: block; width: 100%; height: 44px; margin: 10px 0 0; accent-color: #7B2FF7; cursor: pointer; }
+.on-d .sim input { accent-color: #00FF85; }
+.sim input:focus-visible { outline: 4px solid var(--a2); outline-offset: 4px; border-radius: 12px; }
+.sim .hint { font-size: 22px; line-height: 1.35; color: var(--mut); margin: 0; }
+.sim .out { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.sim .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sim .res > div { border-radius: 22px; padding: 16px 22px; background: rgba(150,60,255,.12); font-size: 23px; line-height: 1.25; color: var(--mut); }
+.sim .res b { display: block; font-size: 46px; font-weight: 800; line-height: 1.1; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sim .res b small { font-size: .55em; font-weight: 600; }
+.sim .msg { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.3; color: var(--fg); border-left: 8px solid var(--k, var(--a1)); padding-left: 18px; }
+
+/* ---------- Preguntas ---------- */
+.ops { display: grid; gap: 18px; align-content: start; }
+.ops > div { display: flex; align-items: center; gap: 20px; border-radius: 24px; padding: 18px 26px; font-size: 30px; font-weight: 500; line-height: 1.2; background: var(--card); border: 2px solid var(--line); }
+.ops > div > b { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--es-violet); color: #fff; }
+.ops .ok { background: linear-gradient(100deg, #D7FF2E, #00FF85); color: var(--es-purple); border-color: transparent; font-weight: 700; } .ops .ok > b { background: var(--es-purple); }
+.ops .ko { opacity: .55; }
+.vig { font-size: 31px; line-height: 1.42; font-weight: 400; } .vig b { font-weight: 700; } .vig p { margin: 0 0 20px; }
+
+/* ---------- Escala del índice mecánico ---------- */
+.esc { position: relative; height: 74px; border-radius: 22px; display: flex; overflow: hidden; }
+.esc i { display: grid; place-items: center; height: 100%; font-style: normal; font-weight: 700; font-size: 24px; line-height: 1.05; text-align: center; color: var(--es-purple); }
+.tic { position: relative; height: 40px; } .tic span { position: absolute; transform: translateX(-50%); font-size: 25px; font-weight: 700; } .tic span:first-child { transform: none; } 
+
+/* ---------- Tabla compacta ---------- */
+.tb.cmp td { padding: 14px 20px; font-size: 25px; } .tb.cmp { border-spacing: 0 8px; } .tb.cmp td b { font-size: inherit; font-weight: 700; white-space: normal; } .tb.cmp th { font-size: 22px; padding: 0 20px; }
+.pasos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.pasos .card { box-sizing: border-box; padding: 24px 24px; } .pasos .card h3 { font-size: 28px; margin-top: 14px; } .pasos .card p { font-size: 24px; line-height: 1.32; }
+
+/* ---------- Movimiento de las ondas ---------- */
+@keyframes rv-flow { to { stroke-dashoffset: -80; } }
+.flow { stroke-dasharray: 14 26; animation: rv-flow 1.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+
+/* ---------- Vertical para celular ---------- */
+.tall .fc { padding: 24px 28px; } .tall .fg { flex: none; height: auto; }
+.tall .fc h3 { font-size: 34px; } .tall .fc p { font-size: 29px; }
+.tall .fg text { font-size: 25px; }
+.tall .lst { font-size: 30px; }
+.tall .mp { grid-template-columns: 1fr; } .tall .mp .card { height: auto; }
+.tall .mp .card p { font-size: 30px; }
+.tall .sim { grid-template-columns: 1fr; gap: 26px; } .tall .sim .ctl { gap: 26px; }
+.tall .sim label { font-size: 30px; } .tall .sim input { height: 60px; } .tall .sim .hint { font-size: 27px; }
+.tall .sim .res { grid-template-columns: 1fr; gap: 14px; } .tall .sim .res > div { font-size: 27px; } .tall .sim .msg { font-size: 30px; }
+.tall .vig { font-size: 33px; } .tall .ops > div { font-size: 32px; }
+.tall .esc { height: 110px; } .tall .esc i { font-size: 21px; } .tall .tic span { font-size: 24px; }
+.tall .tb.cmp td, .tall .tb.cmp td:first-child { font-size: 29px; } .tall .tb.cmp td:first-child { font-size: 33px; }
+.tall .pasos { grid-template-columns: 1fr; } .tall .pasos .card p { font-size: 30px; }
+.tall .fx { white-space: normal; }
+.tall .sim .fg text { font-size: 40px; } .tall .sim .fg text.m { display: none; }
+.tall .fc .fg[viewBox="0 0 820 270"] text, .tall .fc .fg[viewBox="0 0 820 250"] text, .tall .fc .fg[viewBox="0 0 940 340"] text { font-size: 32px; }
+.tall [data-id=portada] .cv-t { font-size: 92px !important; }
+.tall .fc p { font-size: 29px !important; } .tall .fc h3 { font-size: 34px !important; }
+.tall .fg[viewBox="0 0 780 400"] text { font-size: 26px; }
+.tall .pasos .card { height: auto !important; }

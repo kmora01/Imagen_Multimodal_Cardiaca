@@ -16,6 +16,7 @@ assets/js/app.js           Lógica del sitio
 assets/js/deck.js          Navegación de presentaciones
 assets/js/brief.js         Motor de los Brief Reviews (morph, barra y teleprompter; usa gsap.min.js)
 assets/css/brief.css       Estilos de los Brief Reviews
+assets/css/revision.css    Complemento para las revisiones de tema (figuras en tarjeta, simuladores, casos)
 presentaciones/_plantilla  Plantilla para una presentación nueva
 ```
 
@@ -23,6 +24,8 @@ presentaciones/_plantilla  Plantilla para una presentación nueva
 
 1. Añade un objeto en `assets/js/temas.js` (id, número, título, módulo, resumen, objetivos…).
 2. Copia `presentaciones/_plantilla/` como `presentaciones/<id>/` y escribe las diapositivas.
+   Para una revisión completa (casos, simuladores, notas y vista vertical en celular), usa como modelo
+   `presentaciones/metodos-fisicos/`, que emplea el motor `brief.js` con `brief.css` y `revision.css`.
 3. Cambia `estado` a `"listo"` y pon el número de `diapositivas`.
 
 Navegación en las presentaciones: ← → o clic para avanzar, `F` pantalla completa.
