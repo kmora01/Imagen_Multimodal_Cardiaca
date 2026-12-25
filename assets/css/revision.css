@@ -84,3 +84,4 @@
 .tall [data-id=portada] .cv-t { font-size: 92px !important; }
 .tall .fc p { font-size: 29px !important; } .tall .fc h3 { font-size: 34px !important; }
 .tall .fg[viewBox="0 0 780 400"] text { font-size: 26px; }
+.tall .pasos .card { height: auto !important; }
